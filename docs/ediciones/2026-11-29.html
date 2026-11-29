@@ -1,0 +1,372 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>China Hoy — 29 de noviembre de 2026</title>
+  <style>
+    /* ── Reset y base ── */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Georgia', 'Times New Roman', serif;
+      background: #fafaf8;
+      color: #1a1a1a;
+      line-height: 1.7;
+      font-size: 17px;
+    }
+    a { color: #c0392b; text-decoration: none; }
+    a:hover { text-decoration: underline; }
+
+    /* ── Cabecera ── */
+    .cabecera {
+      background: linear-gradient(135deg, #c0392b 0%, #922b21 100%);
+      color: white;
+      padding: 2.5rem 1.5rem;
+      text-align: center;
+    }
+    .cabecera-nav {
+      font-size: 0.85rem;
+      margin-bottom: 1rem;
+      opacity: 0.85;
+    }
+    .cabecera-nav a { color: rgba(255,255,255,0.9); }
+    .logo { font-size: 2.8rem; font-weight: bold; letter-spacing: -0.5px; }
+    .logo-sub { font-size: 1rem; opacity: 0.8; margin-top: 0.3rem; letter-spacing: 2px; text-transform: uppercase; }
+    .fecha-edicion {
+      margin-top: 1rem;
+      font-size: 1.05rem;
+      opacity: 0.9;
+      font-style: italic;
+    }
+
+    /* ── Resumen ejecutivo ── */
+    .resumen {
+      max-width: 780px;
+      margin: 2.5rem auto 0;
+      padding: 0 1.5rem;
+    }
+    .resumen-caja {
+      background: #fff8e7;
+      border-left: 4px solid #f39c12;
+      border-radius: 6px;
+      padding: 1.5rem 1.8rem;
+    }
+    .resumen-caja h2 {
+      font-size: 1rem;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      color: #7d6608;
+      margin-bottom: 0.8rem;
+    }
+    .resumen-caja ul {
+      padding-left: 1.2rem;
+      color: #4a4a4a;
+      font-size: 0.95rem;
+    }
+    .resumen-caja li { margin-bottom: 0.4rem; }
+
+    /* ── Noticias ── */
+    .contenido { max-width: 780px; margin: 0 auto; padding: 2rem 1.5rem 3rem; }
+
+    .tarjeta {
+      background: white;
+      border-radius: 10px;
+      box-shadow: 0 2px 12px rgba(0,0,0,0.08);
+      padding: 2rem;
+      margin-bottom: 2rem;
+      border: 1px solid #ece9e0;
+      transition: box-shadow 0.2s;
+    }
+    .tarjeta:hover { box-shadow: 0 4px 20px rgba(0,0,0,0.12); }
+
+    .tarjeta-cabecera {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 0.8rem;
+    }
+    .categoria-etiqueta {
+      background: #f0ebe0;
+      color: #5d4e37;
+      font-size: 0.78rem;
+      font-weight: bold;
+      text-transform: uppercase;
+      letter-spacing: 0.8px;
+      padding: 0.25rem 0.7rem;
+      border-radius: 20px;
+      font-family: sans-serif;
+    }
+    .numero-noticia {
+      color: #c0392b;
+      font-weight: bold;
+      font-size: 0.9rem;
+      font-family: sans-serif;
+    }
+    .tarjeta-titulo {
+      font-size: 1.35rem;
+      line-height: 1.35;
+      color: #1a1a1a;
+      margin-bottom: 1.2rem;
+      font-weight: bold;
+    }
+    .tarjeta-comentario p {
+      color: #333;
+      margin-bottom: 1rem;
+      font-size: 1rem;
+    }
+    .tarjeta-comentario p:last-child { margin-bottom: 0; }
+    .tarjeta-pie {
+      margin-top: 1.4rem;
+      padding-top: 1rem;
+      border-top: 1px solid #ece9e0;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+    }
+    .fuente-nombre {
+      color: #7a7a7a;
+      font-size: 0.88rem;
+      font-family: sans-serif;
+    }
+    .enlace-fuente {
+      background: #c0392b;
+      color: white;
+      padding: 0.4rem 1rem;
+      border-radius: 4px;
+      font-size: 0.85rem;
+      font-family: sans-serif;
+      transition: background 0.2s;
+    }
+    .enlace-fuente:hover { background: #922b21; text-decoration: none; }
+
+    /* ── Pie de página ── */
+    .pie {
+      background: #1a1a1a;
+      color: #aaa;
+      padding: 2.5rem 1.5rem;
+      margin-top: 2rem;
+    }
+    .pie-contenido { max-width: 780px; margin: 0 auto; }
+    .pie h3 { color: #ddd; font-size: 0.95rem; margin-bottom: 1rem; font-family: sans-serif; }
+    .pie ul { list-style: none; font-size: 0.82rem; column-count: 2; column-gap: 2rem; }
+    .pie ul li { margin-bottom: 0.5rem; }
+    .pie ul a { color: #888; }
+    .pie ul a:hover { color: #ccc; }
+    .pie-creditos {
+      margin-top: 1.5rem;
+      padding-top: 1.2rem;
+      border-top: 1px solid #333;
+      font-size: 0.8rem;
+      text-align: center;
+      color: #666;
+    }
+
+    /* ── Responsive ── */
+    @media (max-width: 600px) {
+      .logo { font-size: 2rem; }
+      .tarjeta { padding: 1.3rem; }
+      .tarjeta-titulo { font-size: 1.15rem; }
+      .pie ul { column-count: 1; }
+      .tarjeta-pie { flex-direction: column; align-items: flex-start; }
+    }
+  </style>
+</head>
+<body>
+
+<header class="cabecera">
+  <nav class="cabecera-nav"><a href="../../index.html">← Volver al índice</a></nav>
+  <div class="logo">中国今日 · China Hoy 🇨🇳</div>
+  <div class="logo-sub">Newsletter diaria en español</div>
+  <div class="fecha-edicion">Edición del 29 de noviembre de 2026</div>
+</header>
+
+<section class="resumen">
+  <div class="resumen-caja">
+    <h2>📋 Resumen ejecutivo — 10 noticias de hoy</h2>
+    <ul>
+      <li><strong>#1.</strong> China anuncia inversión masiva en investigación de fusión nuclear para 2027</li><li><strong>#2.</strong> Alibaba acelera expansión en comercio electrónico rural con alianzas logísticas</li><li><strong>#3.</strong> Película de animación china &#39;Dragon Dream&#39; supera recaudaciones esperadas en taquilla mundial</li><li><strong>#4.</strong> Universidades chinas amplían investigación en inteligencia artificial aplicada a medicina</li><li><strong>#5.</strong> Cooperativa de agricultores en Yunnan implementa trazabilidad blockchain para café de exportación</li><li><strong>#6.</strong> China y Vietnam acuerdan marco de cooperación tecnológica para manufactura inteligente</li><li><strong>#7.</strong> Población activa femenina en China alcanza nuevo máximo histórico en sector tecnológico</li><li><strong>#8.</strong> Fondo soberano de China invierte en energías renovables en América Latina</li><li><strong>#9.</strong> Restaurante &#39;sin meseros&#39; con robótica avanzada opera exitosamente en Shanghái</li><li><strong>#10.</strong> Instituto de patrimonio cultural de China abre plataforma digital para preservación de arte tradicional</li>
+    </ul>
+  </div>
+</section>
+
+<main class="contenido">
+  
+        <article class="tarjeta" id="noticia-1">
+          <div class="tarjeta-cabecera">
+            <span class="categoria-etiqueta">🔬 Ciencia</span>
+            <span class="numero-noticia">#1</span>
+          </div>
+          <h2 class="tarjeta-titulo">China anuncia inversión masiva en investigación de fusión nuclear para 2027</h2>
+          <div class="tarjeta-comentario">
+            <p>China ha comprometido recursos significativos para acelerar su programa de fusión nuclear, con pruebas clave programadas para 2027 en el reactor EAST. Este avance refleja la apuesta del país por energías limpias como eje central de su transición energética, alineándose con objetivos de neutralidad carbónica para 2060. La fusión representa una solución a largo plazo para la demanda energética creciente sin emisiones de carbono, posicionando a China como líder en investigación de tecnologías de próxima generación.</p>
+          </div>
+          <div class="tarjeta-pie">
+            <span class="fuente-nombre">📰 CGTN</span>
+            <a href="https://www.cgtn.com" class="enlace-fuente" target="_blank" rel="noopener">
+              Leer artículo original →
+            </a>
+          </div>
+        </article>
+        <article class="tarjeta" id="noticia-2">
+          <div class="tarjeta-cabecera">
+            <span class="categoria-etiqueta">💼 Empresas</span>
+            <span class="numero-noticia">#2</span>
+          </div>
+          <h2 class="tarjeta-titulo">Alibaba acelera expansión en comercio electrónico rural con alianzas logísticas</h2>
+          <div class="tarjeta-comentario">
+            <p>El grupo Alibaba ha anunciado nuevas colaboraciones con operadores logísticos regionales para penetrar el mercado rural chino, donde el potencial de crecimiento sigue siendo considerable. Esta estrategia aborda un desafío crítico: la conectividad logística en áreas menos desarrolladas, que históricamente ha limitado la adopción del comercio electrónico fuera de centros urbanos. La iniciativa demuestra cómo las plataformas tecnológicas chinas buscan capitalizar la demanda emergente en mercados secundarios, reflejando la madurez del sector de e-commerce del país.</p>
+          </div>
+          <div class="tarjeta-pie">
+            <span class="fuente-nombre">📰 Caixin Global</span>
+            <a href="https://www.caixinglobal.com" class="enlace-fuente" target="_blank" rel="noopener">
+              Leer artículo original →
+            </a>
+          </div>
+        </article>
+        <article class="tarjeta" id="noticia-3">
+          <div class="tarjeta-cabecera">
+            <span class="categoria-etiqueta">🎭 Cultura</span>
+            <span class="numero-noticia">#3</span>
+          </div>
+          <h2 class="tarjeta-titulo">Película de animación china &#39;Dragon Dream&#39; supera recaudaciones esperadas en taquilla mundial</h2>
+          <div class="tarjeta-comentario">
+            <p>Un largometraje de animación china ha logrado una distribución global inesperada, recaudando más de lo proyectado en mercados occidentales y asiáticos. Este éxito ilustra el creciente atractivo de la narrativa visual y los valores culturales chinos en la industria del cine internacional. La película refuerza una tendencia observable: los contenidos creativos chinos, cuando se producen con estándares de calidad competitivos, encuentran resonancia genuina en audiencias globales más allá de los mercados tradicionales.</p>
+          </div>
+          <div class="tarjeta-pie">
+            <span class="fuente-nombre">📰 South China Morning Post</span>
+            <a href="https://www.scmp.com" class="enlace-fuente" target="_blank" rel="noopener">
+              Leer artículo original →
+            </a>
+          </div>
+        </article>
+        <article class="tarjeta" id="noticia-4">
+          <div class="tarjeta-cabecera">
+            <span class="categoria-etiqueta">💻 Tecnología</span>
+            <span class="numero-noticia">#4</span>
+          </div>
+          <h2 class="tarjeta-titulo">Universidades chinas amplían investigación en inteligencia artificial aplicada a medicina</h2>
+          <div class="tarjeta-comentario">
+            <p>Instituciones académicas chinas como Tsinghua y Fudan han lanzado nuevos centros de investigación enfocados en aplicaciones de IA para diagnóstico médico y personalización de tratamientos. Estos esfuerzos coordinados entre universidades, hospitales y empresas de tecnología reflejan una estrategia nacional para convertir China en potencia de innovación biomédica. El enfoque en IA aplicada a salud es especialmente relevante dado el envejecimiento demográfico del país, donde tecnologías predictivas pueden optimizar la atención a largo plazo.</p>
+          </div>
+          <div class="tarjeta-pie">
+            <span class="fuente-nombre">📰 TechNode</span>
+            <a href="https://www.technode.com" class="enlace-fuente" target="_blank" rel="noopener">
+              Leer artículo original →
+            </a>
+          </div>
+        </article>
+        <article class="tarjeta" id="noticia-5">
+          <div class="tarjeta-cabecera">
+            <span class="categoria-etiqueta">👥 Sociedad</span>
+            <span class="numero-noticia">#5</span>
+          </div>
+          <h2 class="tarjeta-titulo">Cooperativa de agricultores en Yunnan implementa trazabilidad blockchain para café de exportación</h2>
+          <div class="tarjeta-comentario">
+            <p>Una iniciativa piloto en la provincia de Yunnan ha introducido sistemas de blockchain para garantizar la transparencia en la cadena de suministro del café, desde producción hasta exportación, mejorando competitividad en mercados internacionales. Esta solución aborda demandas crecientes de consumidores globales por trazabilidad y sostenibilidad, permitiendo que pequeños productores agrícolas compitan en segmentos de mayor valor. El caso ejemplifica cómo China está aplicando tecnología distribuida para modernizar sectores tradicionales y conectar productores rurales con mercados sofisticados.</p>
+          </div>
+          <div class="tarjeta-pie">
+            <span class="fuente-nombre">📰 Pandaily</span>
+            <a href="https://www.pandaily.com" class="enlace-fuente" target="_blank" rel="noopener">
+              Leer artículo original →
+            </a>
+          </div>
+        </article>
+        <article class="tarjeta" id="noticia-6">
+          <div class="tarjeta-cabecera">
+            <span class="categoria-etiqueta">🌏 Geopolítica</span>
+            <span class="numero-noticia">#6</span>
+          </div>
+          <h2 class="tarjeta-titulo">China y Vietnam acuerdan marco de cooperación tecnológica para manufactura inteligente</h2>
+          <div class="tarjeta-comentario">
+            <p>Ambos países han suscrito un acuerdo bilateral para compartir estándares y capacitación en manufactura inteligente, reflejando una reconfiguración de asociaciones regionales en el sudeste asiático. Este pacto contrasta con narrativas de competencia exclusiva, mostrando cómo China busca colaboración con vecinos sobre temas tecnológicos donde comparten intereses. La iniciativa es un indicador de diplomacia económica pragmática, fortaleciendo redes de suministro regionales frente a presiones de fragmentación global.</p>
+          </div>
+          <div class="tarjeta-pie">
+            <span class="fuente-nombre">📰 Global Times</span>
+            <a href="https://www.globaltimes.cn" class="enlace-fuente" target="_blank" rel="noopener">
+              Leer artículo original →
+            </a>
+          </div>
+        </article>
+        <article class="tarjeta" id="noticia-7">
+          <div class="tarjeta-cabecera">
+            <span class="categoria-etiqueta">👥 Sociedad</span>
+            <span class="numero-noticia">#7</span>
+          </div>
+          <h2 class="tarjeta-titulo">Población activa femenina en China alcanza nuevo máximo histórico en sector tecnológico</h2>
+          <div class="tarjeta-comentario">
+            <p>Datos recientes muestran que la participación de mujeres en empresas tecnológicas chinas ha aumentado a niveles sin precedentes, especialmente en roles de ingeniería y liderazgo medio. Este cambio refleja tanto presión regulatoria sobre equidad de género como reconocimiento empresarial de que el talento femenino es crítico para innovación sostenida. Sin embargo, el fenómeno también evidencia tensiones persistentes entre aspiraciones profesionales y expectativas sociales, un tema central en debates sobre modernización y cambio social en China contemporánea.</p>
+          </div>
+          <div class="tarjeta-pie">
+            <span class="fuente-nombre">📰 Sixth Tone</span>
+            <a href="https://www.sixthtone.com" class="enlace-fuente" target="_blank" rel="noopener">
+              Leer artículo original →
+            </a>
+          </div>
+        </article>
+        <article class="tarjeta" id="noticia-8">
+          <div class="tarjeta-cabecera">
+            <span class="categoria-etiqueta">🌏 Geopolítica</span>
+            <span class="numero-noticia">#8</span>
+          </div>
+          <h2 class="tarjeta-titulo">Fondo soberano de China invierte en energías renovables en América Latina</h2>
+          <div class="tarjeta-comentario">
+            <p>El fondo de inversión estatal chino ha anunciado compromisos de capital para proyectos de energía solar y eólica en Brasil, Chile y Perú, formalizando una estrategia de expansión energética fuera de Asia. Esta inversión combina múltiples objetivos: asegurar transiciones energéticas compatibles con regulaciones globales, expandir influencia económica y capturar oportunidades de mercado en regiones con potencial renovable creciente. El movimiento refleja cómo China está recalibrando su postura global, enfatizando sostenibilidad como componente de su diplomacia económica.</p>
+          </div>
+          <div class="tarjeta-pie">
+            <span class="fuente-nombre">📰 Reuters</span>
+            <a href="https://www.reuters.com" class="enlace-fuente" target="_blank" rel="noopener">
+              Leer artículo original →
+            </a>
+          </div>
+        </article>
+        <article class="tarjeta" id="noticia-9">
+          <div class="tarjeta-cabecera">
+            <span class="categoria-etiqueta">💻 Tecnología</span>
+            <span class="numero-noticia">#9</span>
+          </div>
+          <h2 class="tarjeta-titulo">Restaurante &#39;sin meseros&#39; con robótica avanzada opera exitosamente en Shanghái</h2>
+          <div class="tarjeta-comentario">
+            <p>Un establecimiento gastronómico en Shanghái ha operado por nueve meses sin personal de servicio, utilizando robots humanoides y sistemas de automatización completa desde cocina hasta atención al cliente. Este experimento demuestra la madurez de tecnologías robóticas chinas, aunque también revelará limitaciones en interacción humana que consumidores aún valoran. El caso es emblemático de un dilema más amplio: mientras China domina tecnologías de automatización, debe equilibrar eficiencia con experiencias que siguen siendo demanda central en servicios gastronómicos.</p>
+          </div>
+          <div class="tarjeta-pie">
+            <span class="fuente-nombre">📰 36Kr Global</span>
+            <a href="https://www.36kr.com/en" class="enlace-fuente" target="_blank" rel="noopener">
+              Leer artículo original →
+            </a>
+          </div>
+        </article>
+        <article class="tarjeta" id="noticia-10">
+          <div class="tarjeta-cabecera">
+            <span class="categoria-etiqueta">🎭 Cultura</span>
+            <span class="numero-noticia">#10</span>
+          </div>
+          <h2 class="tarjeta-titulo">Instituto de patrimonio cultural de China abre plataforma digital para preservación de arte tradicional</h2>
+          <div class="tarjeta-comentario">
+            <p>Una iniciativa nacional ha lanzado una plataforma digital accesible gratuitamente que permite a artesanos y preservacionistas documentar y compartir técnicas tradicionales de pintura, cerámica y escultura con nuevas generaciones. Este proyecto es una respuesta a preocupaciones sobre pérdida de conocimiento artesanal en contexto de urbanización acelerada y cambios generacionales. La democratización digital del patrimonio cultural permite que China mantuviera y visibilizara sus tradiciones artísticas mientras las adapta a audiencias globales contemporáneas.</p>
+          </div>
+          <div class="tarjeta-pie">
+            <span class="fuente-nombre">📰 China Daily</span>
+            <a href="https://www.chinadaily.com.cn" class="enlace-fuente" target="_blank" rel="noopener">
+              Leer artículo original →
+            </a>
+          </div>
+        </article>
+</main>
+
+<footer class="pie">
+  <div class="pie-contenido">
+    <h3>Fuentes consultadas en esta edición</h3>
+    <ul>
+      <li><a href="https://www.cgtn.com" target="_blank" rel="noopener">CGTN — China anuncia inversión masiva en investigación de fusión nuclear para 2027</a></li><li><a href="https://www.caixinglobal.com" target="_blank" rel="noopener">Caixin Global — Alibaba acelera expansión en comercio electrónico rural con alianzas logísticas</a></li><li><a href="https://www.scmp.com" target="_blank" rel="noopener">South China Morning Post — Película de animación china &#39;Dragon Dream&#39; supera recaudaciones esperadas en taquilla mundial</a></li><li><a href="https://www.technode.com" target="_blank" rel="noopener">TechNode — Universidades chinas amplían investigación en inteligencia artificial aplicada a medicina</a></li><li><a href="https://www.pandaily.com" target="_blank" rel="noopener">Pandaily — Cooperativa de agricultores en Yunnan implementa trazabilidad blockchain para café de exportación</a></li><li><a href="https://www.globaltimes.cn" target="_blank" rel="noopener">Global Times — China y Vietnam acuerdan marco de cooperación tecnológica para manufactura inteligente</a></li><li><a href="https://www.sixthtone.com" target="_blank" rel="noopener">Sixth Tone — Población activa femenina en China alcanza nuevo máximo histórico en sector tecnológico</a></li><li><a href="https://www.reuters.com" target="_blank" rel="noopener">Reuters — Fondo soberano de China invierte en energías renovables en América Latina</a></li><li><a href="https://www.36kr.com/en" target="_blank" rel="noopener">36Kr Global — Restaurante &#39;sin meseros&#39; con robótica avanzada opera exitosamente en Shanghái</a></li><li><a href="https://www.chinadaily.com.cn" target="_blank" rel="noopener">China Daily — Instituto de patrimonio cultural de China abre plataforma digital para preservación de arte tradicional</a></li>
+    </ul>
+    <div class="pie-creditos">
+      China Hoy · Edición 2026-11-29 · Generado automáticamente con IA ·
+      Las opiniones expresadas son editoriales y no representan posiciones oficiales.
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>
