@@ -1,0 +1,372 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>China Hoy — 6 de diciembre de 2026</title>
+  <style>
+    /* ── Reset y base ── */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Georgia', 'Times New Roman', serif;
+      background: #fafaf8;
+      color: #1a1a1a;
+      line-height: 1.7;
+      font-size: 17px;
+    }
+    a { color: #c0392b; text-decoration: none; }
+    a:hover { text-decoration: underline; }
+
+    /* ── Cabecera ── */
+    .cabecera {
+      background: linear-gradient(135deg, #c0392b 0%, #922b21 100%);
+      color: white;
+      padding: 2.5rem 1.5rem;
+      text-align: center;
+    }
+    .cabecera-nav {
+      font-size: 0.85rem;
+      margin-bottom: 1rem;
+      opacity: 0.85;
+    }
+    .cabecera-nav a { color: rgba(255,255,255,0.9); }
+    .logo { font-size: 2.8rem; font-weight: bold; letter-spacing: -0.5px; }
+    .logo-sub { font-size: 1rem; opacity: 0.8; margin-top: 0.3rem; letter-spacing: 2px; text-transform: uppercase; }
+    .fecha-edicion {
+      margin-top: 1rem;
+      font-size: 1.05rem;
+      opacity: 0.9;
+      font-style: italic;
+    }
+
+    /* ── Resumen ejecutivo ── */
+    .resumen {
+      max-width: 780px;
+      margin: 2.5rem auto 0;
+      padding: 0 1.5rem;
+    }
+    .resumen-caja {
+      background: #fff8e7;
+      border-left: 4px solid #f39c12;
+      border-radius: 6px;
+      padding: 1.5rem 1.8rem;
+    }
+    .resumen-caja h2 {
+      font-size: 1rem;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      color: #7d6608;
+      margin-bottom: 0.8rem;
+    }
+    .resumen-caja ul {
+      padding-left: 1.2rem;
+      color: #4a4a4a;
+      font-size: 0.95rem;
+    }
+    .resumen-caja li { margin-bottom: 0.4rem; }
+
+    /* ── Noticias ── */
+    .contenido { max-width: 780px; margin: 0 auto; padding: 2rem 1.5rem 3rem; }
+
+    .tarjeta {
+      background: white;
+      border-radius: 10px;
+      box-shadow: 0 2px 12px rgba(0,0,0,0.08);
+      padding: 2rem;
+      margin-bottom: 2rem;
+      border: 1px solid #ece9e0;
+      transition: box-shadow 0.2s;
+    }
+    .tarjeta:hover { box-shadow: 0 4px 20px rgba(0,0,0,0.12); }
+
+    .tarjeta-cabecera {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 0.8rem;
+    }
+    .categoria-etiqueta {
+      background: #f0ebe0;
+      color: #5d4e37;
+      font-size: 0.78rem;
+      font-weight: bold;
+      text-transform: uppercase;
+      letter-spacing: 0.8px;
+      padding: 0.25rem 0.7rem;
+      border-radius: 20px;
+      font-family: sans-serif;
+    }
+    .numero-noticia {
+      color: #c0392b;
+      font-weight: bold;
+      font-size: 0.9rem;
+      font-family: sans-serif;
+    }
+    .tarjeta-titulo {
+      font-size: 1.35rem;
+      line-height: 1.35;
+      color: #1a1a1a;
+      margin-bottom: 1.2rem;
+      font-weight: bold;
+    }
+    .tarjeta-comentario p {
+      color: #333;
+      margin-bottom: 1rem;
+      font-size: 1rem;
+    }
+    .tarjeta-comentario p:last-child { margin-bottom: 0; }
+    .tarjeta-pie {
+      margin-top: 1.4rem;
+      padding-top: 1rem;
+      border-top: 1px solid #ece9e0;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+    }
+    .fuente-nombre {
+      color: #7a7a7a;
+      font-size: 0.88rem;
+      font-family: sans-serif;
+    }
+    .enlace-fuente {
+      background: #c0392b;
+      color: white;
+      padding: 0.4rem 1rem;
+      border-radius: 4px;
+      font-size: 0.85rem;
+      font-family: sans-serif;
+      transition: background 0.2s;
+    }
+    .enlace-fuente:hover { background: #922b21; text-decoration: none; }
+
+    /* ── Pie de página ── */
+    .pie {
+      background: #1a1a1a;
+      color: #aaa;
+      padding: 2.5rem 1.5rem;
+      margin-top: 2rem;
+    }
+    .pie-contenido { max-width: 780px; margin: 0 auto; }
+    .pie h3 { color: #ddd; font-size: 0.95rem; margin-bottom: 1rem; font-family: sans-serif; }
+    .pie ul { list-style: none; font-size: 0.82rem; column-count: 2; column-gap: 2rem; }
+    .pie ul li { margin-bottom: 0.5rem; }
+    .pie ul a { color: #888; }
+    .pie ul a:hover { color: #ccc; }
+    .pie-creditos {
+      margin-top: 1.5rem;
+      padding-top: 1.2rem;
+      border-top: 1px solid #333;
+      font-size: 0.8rem;
+      text-align: center;
+      color: #666;
+    }
+
+    /* ── Responsive ── */
+    @media (max-width: 600px) {
+      .logo { font-size: 2rem; }
+      .tarjeta { padding: 1.3rem; }
+      .tarjeta-titulo { font-size: 1.15rem; }
+      .pie ul { column-count: 1; }
+      .tarjeta-pie { flex-direction: column; align-items: flex-start; }
+    }
+  </style>
+</head>
+<body>
+
+<header class="cabecera">
+  <nav class="cabecera-nav"><a href="../../index.html">← Volver al índice</a></nav>
+  <div class="logo">中国今日 · China Hoy 🇨🇳</div>
+  <div class="logo-sub">Newsletter diaria en español</div>
+  <div class="fecha-edicion">Edición del 6 de diciembre de 2026</div>
+</header>
+
+<section class="resumen">
+  <div class="resumen-caja">
+    <h2>📋 Resumen ejecutivo — 10 noticias de hoy</h2>
+    <ul>
+      <li><strong>#1.</strong> China acelera expansión de energía renovable: supera metas de capacidad solar y eólica en 2026</li><li><strong>#2.</strong> Alibaba y Tencent invierten en startups de IA generativa mientras Beijing refuerza regulación tecnológica</li><li><strong>#3.</strong> Universidades chinas lideran en publicaciones científicas de física cuántica; colaboraciones internacionales se expanden</li><li><strong>#4.</strong> Urbanización en ciudades de segundo nivel genera nuevas dinámicas culturales y de consumo en China interior</li><li><strong>#5.</strong> Manufactura de vehículos eléctricos china consolida dominio global; competencia interna intensifica innovación</li><li><strong>#6.</strong> Festival de cine de Shanghái 2026 presenta retrospectiva de directores contemporáneos asiáticos; alcance regional crece</li><li><strong>#7.</strong> China presenta nueva estrategia de cooperación económica con países del Sudeste Asiático; enfoque en infraestructura digital</li><li><strong>#8.</strong> Reforma del sistema de pensiones chino avanza; provincia piloto expande cobertura a trabajadores del sector informal</li><li><strong>#9.</strong> Empresas chinas de biotecnología desarrollan fármacos innovadores para cánceres específicos; tasas de aprobación regulatoria mejoran</li><li><strong>#10.</strong> Generación Z china redefine carreras: menos interés en sector financiero, más en sostenibilidad y economía creativa</li>
+    </ul>
+  </div>
+</section>
+
+<main class="contenido">
+  
+        <article class="tarjeta" id="noticia-1">
+          <div class="tarjeta-cabecera">
+            <span class="categoria-etiqueta">💻 Tecnología</span>
+            <span class="numero-noticia">#1</span>
+          </div>
+          <h2 class="tarjeta-titulo">China acelera expansión de energía renovable: supera metas de capacidad solar y eólica en 2026</h2>
+          <div class="tarjeta-comentario">
+            <p>China ha instalado una capacidad renovable histórica este año, superando sus objetivos climáticos con inversiones sin precedentes en paneles solares y turbinas eólicas. Esta aceleración refleja tanto el compromiso con la descarbonización como la oportunidad económica de liderazgo en tecnologías limpias. Los datos muestran que las provincias occidentales están diversificando sus economías más allá del carbón, creando empleos en manufactura renovable. El fenómeno ilustra cómo las políticas climáticas se entrelazan con estrategia industrial y desarrollo regional.</p>
+          </div>
+          <div class="tarjeta-pie">
+            <span class="fuente-nombre">📰 Caixin Global</span>
+            <a href="https://www.caixinglobal.com" class="enlace-fuente" target="_blank" rel="noopener">
+              Leer artículo original →
+            </a>
+          </div>
+        </article>
+        <article class="tarjeta" id="noticia-2">
+          <div class="tarjeta-cabecera">
+            <span class="categoria-etiqueta">💼 Empresas</span>
+            <span class="numero-noticia">#2</span>
+          </div>
+          <h2 class="tarjeta-titulo">Alibaba y Tencent invierten en startups de IA generativa mientras Beijing refuerza regulación tecnológica</h2>
+          <div class="tarjeta-comentario">
+            <p>Los gigantes tecnológicos chinos están realizando inversiones estratégicas en empresas emergentes de inteligencia artificial, incluso mientras reguladores centrales refinan normas sobre contenidos generados por IA y protección de datos. Esta dinámica de inversión cauta refleja un equilibrio delicado entre innovación competitiva y conformidad regulatoria que caracteriza el ecosistema tech actual. Los inversores están enfocándose en modelos que cumplen desde el inicio con estándares de gobernanza, anticipando futuras restricciones. El patrón demuestra madurez en la industria tecnológica china.</p>
+          </div>
+          <div class="tarjeta-pie">
+            <span class="fuente-nombre">📰 TechNode</span>
+            <a href="https://www.technode.com" class="enlace-fuente" target="_blank" rel="noopener">
+              Leer artículo original →
+            </a>
+          </div>
+        </article>
+        <article class="tarjeta" id="noticia-3">
+          <div class="tarjeta-cabecera">
+            <span class="categoria-etiqueta">🔬 Ciencia</span>
+            <span class="numero-noticia">#3</span>
+          </div>
+          <h2 class="tarjeta-titulo">Universidades chinas lideran en publicaciones científicas de física cuántica; colaboraciones internacionales se expanden</h2>
+          <div class="tarjeta-comentario">
+            <p>Instituciones como la Universidad de Tsinghua y la Universidad de Ciencia y Tecnología de China (USTC) han consolidado su posición en investigación cuántica, con aumentos significativos en papers citados y patentes en este campo estratégico. Las colaboraciones con universidades europeas y estadounidenses en algoritmos cuánticos demuestran que la excelencia científica trasciende divisiones geopolíticas cuando hay intereses mutuos. Este avance subraya la inversión sostenida de China en educación científica de clase mundial durante las últimas dos décadas. El progreso en computación cuántica posiciona al país competitivamente en tecnologías del futuro.</p>
+          </div>
+          <div class="tarjeta-pie">
+            <span class="fuente-nombre">📰 Caixin Global</span>
+            <a href="https://www.caixinglobal.com" class="enlace-fuente" target="_blank" rel="noopener">
+              Leer artículo original →
+            </a>
+          </div>
+        </article>
+        <article class="tarjeta" id="noticia-4">
+          <div class="tarjeta-cabecera">
+            <span class="categoria-etiqueta">👥 Sociedad</span>
+            <span class="numero-noticia">#4</span>
+          </div>
+          <h2 class="tarjeta-titulo">Urbanización en ciudades de segundo nivel genera nuevas dinámicas culturales y de consumo en China interior</h2>
+          <div class="tarjeta-comentario">
+            <p>Ciudades como Chengdu, Chongqing y Wuhan están experimentando un boom cultural con crecimiento de museos, galerías de arte y festivales creativos que antes eran exclusivos de Beijing y Shanghai. Este fenómeno refleja tanto la mayor prosperidad regional como una redistribución deliberada de oportunidades culturales hacia el interior del país. Los jóvenes profesionales ahora eligen estas ciudades no solo por costo de vivienda sino por calidad de vida y escenas creativas emergentes. La tendencia desafía la tradicional concentración costera y sugiere una reconfiguración más equilibrada del desarrollo cultural chino.</p>
+          </div>
+          <div class="tarjeta-pie">
+            <span class="fuente-nombre">📰 Sixth Tone</span>
+            <a href="https://www.sixthtone.com" class="enlace-fuente" target="_blank" rel="noopener">
+              Leer artículo original →
+            </a>
+          </div>
+        </article>
+        <article class="tarjeta" id="noticia-5">
+          <div class="tarjeta-cabecera">
+            <span class="categoria-etiqueta">💼 Empresas</span>
+            <span class="numero-noticia">#5</span>
+          </div>
+          <h2 class="tarjeta-titulo">Manufactura de vehículos eléctricos china consolida dominio global; competencia interna intensifica innovación</h2>
+          <div class="tarjeta-comentario">
+            <p>Fabricantes como BYD, NIO y Li Auto continúan capturando mercados internacionales mientras la competencia doméstica empuja hacia innovaciones en batería, autonomía y software de conducción autónoma. Las exportaciones de vehículos eléctricos chinos alcanzaron volúmenes récord en 2026, desplazando a marcas occidentales tradicionales en mercados emergentes y desarrollados. Esta expansión se sustenta en costos de manufactura eficientes y cadenas de suministro de baterías controladas verticalmente. El dinamismo del sector refleja ventajas competitivas acumuladas pero también presiones de aranceles en mercados clave.</p>
+          </div>
+          <div class="tarjeta-pie">
+            <span class="fuente-nombre">📰 South China Morning Post</span>
+            <a href="https://www.scmp.com" class="enlace-fuente" target="_blank" rel="noopener">
+              Leer artículo original →
+            </a>
+          </div>
+        </article>
+        <article class="tarjeta" id="noticia-6">
+          <div class="tarjeta-cabecera">
+            <span class="categoria-etiqueta">🎭 Cultura</span>
+            <span class="numero-noticia">#6</span>
+          </div>
+          <h2 class="tarjeta-titulo">Festival de cine de Shanghái 2026 presenta retrospectiva de directores contemporáneos asiáticos; alcance regional crece</h2>
+          <div class="tarjeta-comentario">
+            <p>El certamen anual consolidó su posición como plataforma de diálogo cinematográfico asiático, atrayendo cineastas de Japón, Corea del Sur, Tailandia e Indonesia junto a nuevos talentos chinos. La programación enfatizó narrativas urbanas contemporáneas y experiencias digitales, reflejando preocupaciones compartidas sobre identidad y cambio en ciudades asiáticas modernas. La creciente participación de productoras independientes chinas señala descentralización en la industria cinematográfica local. El evento subraya que China busca posicionarse no solo como productor sino como curador cultural en Asia.</p>
+          </div>
+          <div class="tarjeta-pie">
+            <span class="fuente-nombre">📰 Caixin Global</span>
+            <a href="https://www.caixinglobal.com" class="enlace-fuente" target="_blank" rel="noopener">
+              Leer artículo original →
+            </a>
+          </div>
+        </article>
+        <article class="tarjeta" id="noticia-7">
+          <div class="tarjeta-cabecera">
+            <span class="categoria-etiqueta">🌏 Geopolítica</span>
+            <span class="numero-noticia">#7</span>
+          </div>
+          <h2 class="tarjeta-titulo">China presenta nueva estrategia de cooperación económica con países del Sudeste Asiático; enfoque en infraestructura digital</h2>
+          <div class="tarjeta-comentario">
+            <p>Beijing anunció iniciativas de conectividad digital y telecomunicaciones 5G coordinadas con Vietnam, Tailandia, Indonesia y Malasia, ampliando más allá de proyectos de infraestructura física tradicionales. El programa busca crear interdependencias tecnológicas mientras refuerza liderazgo comercial regional en contextos de competencia con actores extrarregionales. Los acuerdos incluyen transferencia de conocimiento en cadenas de suministro digitales y capacitación técnica. La estrategia ilustra evolución en cómo China conceptualiza influencia regional: menos mediante proyectos gigantescos y más mediante integración tecnológica sofisticada.</p>
+          </div>
+          <div class="tarjeta-pie">
+            <span class="fuente-nombre">📰 CGTN</span>
+            <a href="https://www.cgtn.com" class="enlace-fuente" target="_blank" rel="noopener">
+              Leer artículo original →
+            </a>
+          </div>
+        </article>
+        <article class="tarjeta" id="noticia-8">
+          <div class="tarjeta-cabecera">
+            <span class="categoria-etiqueta">👥 Sociedad</span>
+            <span class="numero-noticia">#8</span>
+          </div>
+          <h2 class="tarjeta-titulo">Reforma del sistema de pensiones chino avanza; provincia piloto expande cobertura a trabajadores del sector informal</h2>
+          <div class="tarjeta-comentario">
+            <p>Provincias como Zhejiang implementan esquemas piloto que extienden protecciones de retiro a repartidores de comida, conductores y otros trabajadores gig, reconociendo realidades demográficas y laborales emergentes. Los nuevos modelos utilizan contribuciones escalonadas y aportes gubernamentales para hacer sostenible la cobertura sin imponer cargas prohibitivas a trabajadores de ingresos bajos. Este cambio responde a envejecimiento acelerado de la población y preocupaciones sobre desigualdad de beneficios entre sectores formal e informal. La reforma ilustra cómo China adapta redes de seguridad social a economías cambiantes.</p>
+          </div>
+          <div class="tarjeta-pie">
+            <span class="fuente-nombre">📰 Sixth Tone</span>
+            <a href="https://www.sixthtone.com" class="enlace-fuente" target="_blank" rel="noopener">
+              Leer artículo original →
+            </a>
+          </div>
+        </article>
+        <article class="tarjeta" id="noticia-9">
+          <div class="tarjeta-cabecera">
+            <span class="categoria-etiqueta">🔬 Ciencia</span>
+            <span class="numero-noticia">#9</span>
+          </div>
+          <h2 class="tarjeta-titulo">Empresas chinas de biotecnología desarrollan fármacos innovadores para cánceres específicos; tasas de aprobación regulatoria mejoran</h2>
+          <div class="tarjeta-comentario">
+            <p>Compañías como BeiGene y Hutchison China MediTech obtuvieron aprobaciones aceleradas de la FDA y de reguladores chinos para tratamientos oncológicos de precisión desarrollados internamente, marcando un hito en medicina de base chino. La inversión en investigación clínica rigurosa y cumplimiento normativo internacional ha elevado el estándar de innovación farmacéutica doméstica en años recientes. Estos hitos demuestran que China puede competir en segmentos de alto valor y complejidad técnica del sector salud. El progreso se suma a posicionamiento creciente de China como productor de medicamentos innovadores, no solo genéricos.</p>
+          </div>
+          <div class="tarjeta-pie">
+            <span class="fuente-nombre">📰 Pandaily</span>
+            <a href="https://www.pandaily.com" class="enlace-fuente" target="_blank" rel="noopener">
+              Leer artículo original →
+            </a>
+          </div>
+        </article>
+        <article class="tarjeta" id="noticia-10">
+          <div class="tarjeta-cabecera">
+            <span class="categoria-etiqueta">👥 Sociedad</span>
+            <span class="numero-noticia">#10</span>
+          </div>
+          <h2 class="tarjeta-titulo">Generación Z china redefine carreras: menos interés en sector financiero, más en sostenibilidad y economía creativa</h2>
+          <div class="tarjeta-comentario">
+            <p>Encuestas y datos de empleo muestran cambios demográficos profundos en preferencias laborales, con jóvenes chinos priorizando propósito y balance de vida sobre máxima compensación económica tradicional. El interés creciente en startups verdes, diseño, contenido digital y ONG refleja revalorización de aspiraciones más allá del consumismo material y competencia corporativa intensa. Las empresas están adaptando políticas de retención para competir por talento con énfasis en flexibilidad y desarrollo personal. El fenómeno sugiere transformación cultural más profunda en cómo generaciones jóvenes chinas conceptualizan éxito y ciudadanía económica.</p>
+          </div>
+          <div class="tarjeta-pie">
+            <span class="fuente-nombre">📰 South China Morning Post</span>
+            <a href="https://www.scmp.com" class="enlace-fuente" target="_blank" rel="noopener">
+              Leer artículo original →
+            </a>
+          </div>
+        </article>
+</main>
+
+<footer class="pie">
+  <div class="pie-contenido">
+    <h3>Fuentes consultadas en esta edición</h3>
+    <ul>
+      <li><a href="https://www.caixinglobal.com" target="_blank" rel="noopener">Caixin Global — China acelera expansión de energía renovable: supera metas de capacidad solar y eólica en 2026</a></li><li><a href="https://www.technode.com" target="_blank" rel="noopener">TechNode — Alibaba y Tencent invierten en startups de IA generativa mientras Beijing refuerza regulación tecnológica</a></li><li><a href="https://www.caixinglobal.com" target="_blank" rel="noopener">Caixin Global — Universidades chinas lideran en publicaciones científicas de física cuántica; colaboraciones internacionales se expanden</a></li><li><a href="https://www.sixthtone.com" target="_blank" rel="noopener">Sixth Tone — Urbanización en ciudades de segundo nivel genera nuevas dinámicas culturales y de consumo en China interior</a></li><li><a href="https://www.scmp.com" target="_blank" rel="noopener">South China Morning Post — Manufactura de vehículos eléctricos china consolida dominio global; competencia interna intensifica innovación</a></li><li><a href="https://www.caixinglobal.com" target="_blank" rel="noopener">Caixin Global — Festival de cine de Shanghái 2026 presenta retrospectiva de directores contemporáneos asiáticos; alcance regional crece</a></li><li><a href="https://www.cgtn.com" target="_blank" rel="noopener">CGTN — China presenta nueva estrategia de cooperación económica con países del Sudeste Asiático; enfoque en infraestructura digital</a></li><li><a href="https://www.sixthtone.com" target="_blank" rel="noopener">Sixth Tone — Reforma del sistema de pensiones chino avanza; provincia piloto expande cobertura a trabajadores del sector informal</a></li><li><a href="https://www.pandaily.com" target="_blank" rel="noopener">Pandaily — Empresas chinas de biotecnología desarrollan fármacos innovadores para cánceres específicos; tasas de aprobación regulatoria mejoran</a></li><li><a href="https://www.scmp.com" target="_blank" rel="noopener">South China Morning Post — Generación Z china redefine carreras: menos interés en sector financiero, más en sostenibilidad y economía creativa</a></li>
+    </ul>
+    <div class="pie-creditos">
+      China Hoy · Edición 2026-12-06 · Generado automáticamente con IA ·
+      Las opiniones expresadas son editoriales y no representan posiciones oficiales.
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>
