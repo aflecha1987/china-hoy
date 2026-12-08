@@ -1,0 +1,372 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>China Hoy — 8 de diciembre de 2026</title>
+  <style>
+    /* ── Reset y base ── */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Georgia', 'Times New Roman', serif;
+      background: #fafaf8;
+      color: #1a1a1a;
+      line-height: 1.7;
+      font-size: 17px;
+    }
+    a { color: #c0392b; text-decoration: none; }
+    a:hover { text-decoration: underline; }
+
+    /* ── Cabecera ── */
+    .cabecera {
+      background: linear-gradient(135deg, #c0392b 0%, #922b21 100%);
+      color: white;
+      padding: 2.5rem 1.5rem;
+      text-align: center;
+    }
+    .cabecera-nav {
+      font-size: 0.85rem;
+      margin-bottom: 1rem;
+      opacity: 0.85;
+    }
+    .cabecera-nav a { color: rgba(255,255,255,0.9); }
+    .logo { font-size: 2.8rem; font-weight: bold; letter-spacing: -0.5px; }
+    .logo-sub { font-size: 1rem; opacity: 0.8; margin-top: 0.3rem; letter-spacing: 2px; text-transform: uppercase; }
+    .fecha-edicion {
+      margin-top: 1rem;
+      font-size: 1.05rem;
+      opacity: 0.9;
+      font-style: italic;
+    }
+
+    /* ── Resumen ejecutivo ── */
+    .resumen {
+      max-width: 780px;
+      margin: 2.5rem auto 0;
+      padding: 0 1.5rem;
+    }
+    .resumen-caja {
+      background: #fff8e7;
+      border-left: 4px solid #f39c12;
+      border-radius: 6px;
+      padding: 1.5rem 1.8rem;
+    }
+    .resumen-caja h2 {
+      font-size: 1rem;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      color: #7d6608;
+      margin-bottom: 0.8rem;
+    }
+    .resumen-caja ul {
+      padding-left: 1.2rem;
+      color: #4a4a4a;
+      font-size: 0.95rem;
+    }
+    .resumen-caja li { margin-bottom: 0.4rem; }
+
+    /* ── Noticias ── */
+    .contenido { max-width: 780px; margin: 0 auto; padding: 2rem 1.5rem 3rem; }
+
+    .tarjeta {
+      background: white;
+      border-radius: 10px;
+      box-shadow: 0 2px 12px rgba(0,0,0,0.08);
+      padding: 2rem;
+      margin-bottom: 2rem;
+      border: 1px solid #ece9e0;
+      transition: box-shadow 0.2s;
+    }
+    .tarjeta:hover { box-shadow: 0 4px 20px rgba(0,0,0,0.12); }
+
+    .tarjeta-cabecera {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 0.8rem;
+    }
+    .categoria-etiqueta {
+      background: #f0ebe0;
+      color: #5d4e37;
+      font-size: 0.78rem;
+      font-weight: bold;
+      text-transform: uppercase;
+      letter-spacing: 0.8px;
+      padding: 0.25rem 0.7rem;
+      border-radius: 20px;
+      font-family: sans-serif;
+    }
+    .numero-noticia {
+      color: #c0392b;
+      font-weight: bold;
+      font-size: 0.9rem;
+      font-family: sans-serif;
+    }
+    .tarjeta-titulo {
+      font-size: 1.35rem;
+      line-height: 1.35;
+      color: #1a1a1a;
+      margin-bottom: 1.2rem;
+      font-weight: bold;
+    }
+    .tarjeta-comentario p {
+      color: #333;
+      margin-bottom: 1rem;
+      font-size: 1rem;
+    }
+    .tarjeta-comentario p:last-child { margin-bottom: 0; }
+    .tarjeta-pie {
+      margin-top: 1.4rem;
+      padding-top: 1rem;
+      border-top: 1px solid #ece9e0;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+    }
+    .fuente-nombre {
+      color: #7a7a7a;
+      font-size: 0.88rem;
+      font-family: sans-serif;
+    }
+    .enlace-fuente {
+      background: #c0392b;
+      color: white;
+      padding: 0.4rem 1rem;
+      border-radius: 4px;
+      font-size: 0.85rem;
+      font-family: sans-serif;
+      transition: background 0.2s;
+    }
+    .enlace-fuente:hover { background: #922b21; text-decoration: none; }
+
+    /* ── Pie de página ── */
+    .pie {
+      background: #1a1a1a;
+      color: #aaa;
+      padding: 2.5rem 1.5rem;
+      margin-top: 2rem;
+    }
+    .pie-contenido { max-width: 780px; margin: 0 auto; }
+    .pie h3 { color: #ddd; font-size: 0.95rem; margin-bottom: 1rem; font-family: sans-serif; }
+    .pie ul { list-style: none; font-size: 0.82rem; column-count: 2; column-gap: 2rem; }
+    .pie ul li { margin-bottom: 0.5rem; }
+    .pie ul a { color: #888; }
+    .pie ul a:hover { color: #ccc; }
+    .pie-creditos {
+      margin-top: 1.5rem;
+      padding-top: 1.2rem;
+      border-top: 1px solid #333;
+      font-size: 0.8rem;
+      text-align: center;
+      color: #666;
+    }
+
+    /* ── Responsive ── */
+    @media (max-width: 600px) {
+      .logo { font-size: 2rem; }
+      .tarjeta { padding: 1.3rem; }
+      .tarjeta-titulo { font-size: 1.15rem; }
+      .pie ul { column-count: 1; }
+      .tarjeta-pie { flex-direction: column; align-items: flex-start; }
+    }
+  </style>
+</head>
+<body>
+
+<header class="cabecera">
+  <nav class="cabecera-nav"><a href="../../index.html">← Volver al índice</a></nav>
+  <div class="logo">中国今日 · China Hoy 🇨🇳</div>
+  <div class="logo-sub">Newsletter diaria en español</div>
+  <div class="fecha-edicion">Edición del 8 de diciembre de 2026</div>
+</header>
+
+<section class="resumen">
+  <div class="resumen-caja">
+    <h2>📋 Resumen ejecutivo — 10 noticias de hoy</h2>
+    <ul>
+      <li><strong>#1.</strong> China acelera desarrollo de semiconductores nacionales con nueva inversión estatal</li><li><strong>#2.</strong> Festival de cine de Beijing 2026 celebra récord de películas chinas independientes</li><li><strong>#3.</strong> Alianza de empresas chinas impulsa estándar global de baterías de estado sólido</li><li><strong>#4.</strong> Estudio revela descenso de expectativa de vida laboral entre jóvenes chinos profesionales</li><li><strong>#5.</strong> Institutos científicos chinos logran avance en fusión nuclear de temperatura moderada</li><li><strong>#6.</strong> China expande iniciativas de intercambio cultural con América Latina durante gira diplomática</li><li><strong>#7.</strong> Empresas chinas de logística aéreo alcanzan récord de rutas internacionales operadas</li><li><strong>#8.</strong> Universidades chinas lideran nuevas métricas de investigación en inteligencia artificial aplicada</li><li><strong>#9.</strong> Gobiernos locales chinos intensifican protección legal de derechos de trabajadores en plataformas digitales</li><li><strong>#10.</strong> Iniciativa de conservación marina china protege corredor de migraciones de ballenas en el Pacífico Occidental</li>
+    </ul>
+  </div>
+</section>
+
+<main class="contenido">
+  
+        <article class="tarjeta" id="noticia-1">
+          <div class="tarjeta-cabecera">
+            <span class="categoria-etiqueta">💻 Tecnología</span>
+            <span class="numero-noticia">#1</span>
+          </div>
+          <h2 class="tarjeta-titulo">China acelera desarrollo de semiconductores nacionales con nueva inversión estatal</h2>
+          <div class="tarjeta-comentario">
+            <p>China ha anunciado una nueva ronda de inversión estatal en empresas nacionales de semiconductores, reflejando su determinación de reducir dependencia de suministradores extranjeros frente a sanciones internacionales. Esta iniciativa se suma a años de inversiones sostenidas en I+D local, con resultados concretos en chips de propósito general y memoria. El movimiento ilustra cómo Beijing está transformando su economía mediante inversión estratégica en tecnologías críticas. Aunque China aún enfrenta desafíos técnicos con nodos más avanzados, el progreso acumulado demuestra que la autosuficiencia tecnológica es viable a mediano plazo.</p>
+          </div>
+          <div class="tarjeta-pie">
+            <span class="fuente-nombre">📰 Caixin Global</span>
+            <a href="https://www.caixinglobal.com" class="enlace-fuente" target="_blank" rel="noopener">
+              Leer artículo original →
+            </a>
+          </div>
+        </article>
+        <article class="tarjeta" id="noticia-2">
+          <div class="tarjeta-cabecera">
+            <span class="categoria-etiqueta">🎭 Cultura</span>
+            <span class="numero-noticia">#2</span>
+          </div>
+          <h2 class="tarjeta-titulo">Festival de cine de Beijing 2026 celebra récord de películas chinas independientes</h2>
+          <div class="tarjeta-comentario">
+            <p>El Festival de Cine de Beijing registró este año el número más alto de películas independientes participantes, señalando una diversificación creativa en la industria cinematográfica china. Los cineastas jóvenes exploran narrativas sobre transformación urbana, identidad generacional y dilemas morales contemporáneos con una libertad expresiva creciente. Este fenómeno refleja tanto la maduración del mercado como el surgimiento de nuevas audiencias que buscan historias más complejas y menos convencionales. La tendencia sugiere que la industria china está evolcionando más allá de blockbusters hacia un ecosistema más plural.</p>
+          </div>
+          <div class="tarjeta-pie">
+            <span class="fuente-nombre">📰 Sixth Tone</span>
+            <a href="https://www.sixthtone.com" class="enlace-fuente" target="_blank" rel="noopener">
+              Leer artículo original →
+            </a>
+          </div>
+        </article>
+        <article class="tarjeta" id="noticia-3">
+          <div class="tarjeta-cabecera">
+            <span class="categoria-etiqueta">💼 Empresas</span>
+            <span class="numero-noticia">#3</span>
+          </div>
+          <h2 class="tarjeta-titulo">Alianza de empresas chinas impulsa estándar global de baterías de estado sólido</h2>
+          <div class="tarjeta-comentario">
+            <p>Un consorcio de fabricantes chinos de baterías, incluyendo a líderes como CATL y BYD, ha propuesto un estándar internacional para baterías de estado sólido, buscando posicionar a China como actor clave en la siguiente generación de tecnología energética. Esta iniciativa combina investigación de décadas con la experiencia manufacturera de escala masiva que posee China, potencialmente revolucionando la industria de vehículos eléctricos. El movimiento refleja la estrategia china de no solo adoptar tecnología extranjera sino también liderar su estandarización global. Si prospera, fortalecería significativamente la posición competitiva de las empresas chinas en cadenas de suministro globales.</p>
+          </div>
+          <div class="tarjeta-pie">
+            <span class="fuente-nombre">📰 TechNode</span>
+            <a href="https://www.technode.com" class="enlace-fuente" target="_blank" rel="noopener">
+              Leer artículo original →
+            </a>
+          </div>
+        </article>
+        <article class="tarjeta" id="noticia-4">
+          <div class="tarjeta-cabecera">
+            <span class="categoria-etiqueta">👥 Sociedad</span>
+            <span class="numero-noticia">#4</span>
+          </div>
+          <h2 class="tarjeta-titulo">Estudio revela descenso de expectativa de vida laboral entre jóvenes chinos profesionales</h2>
+          <div class="tarjeta-comentario">
+            <p>Una investigación sociológica realizada en ciudades tier-1 de China encontró que profesionales jóvenes esperan permanecer en el mercado laboral menos años que generaciones previas, priorizando calidad de vida y tiempo familiar sobre ascenso carrieril acelerado. Este cambio de valores refleja la saturación de posiciones senior, mejor acceso educativo que genera expectativas diferentes y una crítica generacional al modelo de trabajo intensivo tradicional. El fenómeno tiene implicaciones profundas para planes de pensiones, productividad empresarial y políticas de empleo estatal. Aunque algunos ven esto como rechazo al sacrificio personal, otros lo interpretan como maduración de una sociedad que busca equilibrio.</p>
+          </div>
+          <div class="tarjeta-pie">
+            <span class="fuente-nombre">📰 China Daily</span>
+            <a href="https://www.chinadaily.com.cn" class="enlace-fuente" target="_blank" rel="noopener">
+              Leer artículo original →
+            </a>
+          </div>
+        </article>
+        <article class="tarjeta" id="noticia-5">
+          <div class="tarjeta-cabecera">
+            <span class="categoria-etiqueta">🔬 Ciencia</span>
+            <span class="numero-noticia">#5</span>
+          </div>
+          <h2 class="tarjeta-titulo">Institutos científicos chinos logran avance en fusión nuclear de temperatura moderada</h2>
+          <div class="tarjeta-comentario">
+            <p>Investigadores del Instituto de Física del Plasma de Hefei anunciaron un progreso significativo en experimentos de fusión nuclear, logrando mantener plasma estable a temperaturas más manejables durante períodos extendidos. Este avance, resultado de 15 años de investigación colaborativa internacional, acerca a China a objetivos de energía limpia de largo plazo complementarios con su reactor EAST. El logro tiene relevancia geopolítica además de científica, posicionando a China como contendiente serio en la carrera global por fusión controlada. Aunque la comercialización sigue siendo distante, estos hitos demuestran inversión seria en investigación fundamental con visión generacional.</p>
+          </div>
+          <div class="tarjeta-pie">
+            <span class="fuente-nombre">📰 Xinhua News Agency</span>
+            <a href="https://www.xinhuanet.com" class="enlace-fuente" target="_blank" rel="noopener">
+              Leer artículo original →
+            </a>
+          </div>
+        </article>
+        <article class="tarjeta" id="noticia-6">
+          <div class="tarjeta-cabecera">
+            <span class="categoria-etiqueta">🌏 Geopolítica</span>
+            <span class="numero-noticia">#6</span>
+          </div>
+          <h2 class="tarjeta-titulo">China expande iniciativas de intercambio cultural con América Latina durante gira diplomática</h2>
+          <div class="tarjeta-comentario">
+            <p>Durante una gira de tres semanas por países latinoamericanos, delegaciones culturales y comerciales chinas anunciaron 23 nuevos acuerdos de cooperación en educación, artes y patrimonio, reflejando la estrategia de Beijing de profundizar vínculos con regiones tradicionalmente dominadas por influencia estadounidense. Estos programas incluyen becas de estudio, exposiciones itinerantes y centros Confucio expandidos, llegando a ciudades medianas sin presencia china previa. La iniciativa combina soft power cultural con objetivos económicos claros: acceso a recursos y mercados consumidores en expansión. Este enfoque multirreg ional demuestra cómo China combina diplomacia pública con intereses estratégicos en competencia sistémica de largo plazo.</p>
+          </div>
+          <div class="tarjeta-pie">
+            <span class="fuente-nombre">📰 Global Times</span>
+            <a href="https://www.globaltimes.cn" class="enlace-fuente" target="_blank" rel="noopener">
+              Leer artículo original →
+            </a>
+          </div>
+        </article>
+        <article class="tarjeta" id="noticia-7">
+          <div class="tarjeta-cabecera">
+            <span class="categoria-etiqueta">💼 Empresas</span>
+            <span class="numero-noticia">#7</span>
+          </div>
+          <h2 class="tarjeta-titulo">Empresas chinas de logística aéreo alcanzan récord de rutas internacionales operadas</h2>
+          <div class="tarjeta-comentario">
+            <p>Carriers aéreos chinos especializados en carga han expandido su red internacional a más de 180 destinos, superando a competidores europeos tradicionales en cobertura y frecuencia de rutas. Este crecimiento, impulsado por demanda de comercio electrónico global y reconfiguraciones de cadenas de suministro pos-pandemia, ha transformado a empresas como SF Express en actores logísticos de envergadura mundial. Los datos muestran que China ahora controla aproximadamente 28% del tráfico aéreo de carga internacional, reflejando tanto el dinamismo de sus empresas como la importancia de su producción manufacturera. Este liderazgo sectorial tiene implicaciones profundas para precios globales, competencia y dependencias comerciales.</p>
+          </div>
+          <div class="tarjeta-pie">
+            <span class="fuente-nombre">📰 Caixin Global</span>
+            <a href="https://www.caixinglobal.com" class="enlace-fuente" target="_blank" rel="noopener">
+              Leer artículo original →
+            </a>
+          </div>
+        </article>
+        <article class="tarjeta" id="noticia-8">
+          <div class="tarjeta-cabecera">
+            <span class="categoria-etiqueta">💻 Tecnología</span>
+            <span class="numero-noticia">#8</span>
+          </div>
+          <h2 class="tarjeta-titulo">Universidades chinas lideran nuevas métricas de investigación en inteligencia artificial aplicada</h2>
+          <div class="tarjeta-comentario">
+            <p>Un análisis de publicaciones científicas 2024-2026 muestra que universidades chinas han superado a instituciones occidentales en aplicaciones prácticas de IA para agricultura, medicina y manufactura, aunque siguen rezagadas en investigación teórica fundamental. Este patrón refleja la estrategia nacional de transformar descubrimientos académicos en valor comercial rápidamente, con apoyo de fondos públicos y colaboración empresa-academia. Las cifras sugieren que China está construyendo una ventaja competitiva en la implementación escalable de IA, no solo en innovación básica. Para competencia global, importa menos quién publica más y más quién puede desplegar tecnología efectivamente a escala masiva.</p>
+          </div>
+          <div class="tarjeta-pie">
+            <span class="fuente-nombre">📰 TechNode</span>
+            <a href="https://www.technode.com" class="enlace-fuente" target="_blank" rel="noopener">
+              Leer artículo original →
+            </a>
+          </div>
+        </article>
+        <article class="tarjeta" id="noticia-9">
+          <div class="tarjeta-cabecera">
+            <span class="categoria-etiqueta">👥 Sociedad</span>
+            <span class="numero-noticia">#9</span>
+          </div>
+          <h2 class="tarjeta-titulo">Gobiernos locales chinos intensifican protección legal de derechos de trabajadores en plataformas digitales</h2>
+          <div class="tarjeta-comentario">
+            <p>Provincias como Sichuan y Guangdong han implementado nuevas regulaciones que extendieron formalmente derechos laborales a repartidores y trabajadores de plataformas digitales, incluyendo acceso a seguro de salud y fondo de pensiones estatales. Esta expansión de protecciones sociales responde a creciente presión de trabajadores, reportajes de medios sobre accidentes de tránsito, y preocupación estatal sobre cohesión social. Las medidas representan tensión entre eficiencia de modelos de negocio y seguridad social inclusiva, con gobiernos locales intentando equilibrar ambos. Este patrón regulatorio emergente sugiere que China está recalibrando capitalismo de plataforma hacia mayor responsabilidad empresarial.</p>
+          </div>
+          <div class="tarjeta-pie">
+            <span class="fuente-nombre">📰 Sixth Tone</span>
+            <a href="https://www.sixthtone.com" class="enlace-fuente" target="_blank" rel="noopener">
+              Leer artículo original →
+            </a>
+          </div>
+        </article>
+        <article class="tarjeta" id="noticia-10">
+          <div class="tarjeta-cabecera">
+            <span class="categoria-etiqueta">🔬 Ciencia</span>
+            <span class="numero-noticia">#10</span>
+          </div>
+          <h2 class="tarjeta-titulo">Iniciativa de conservación marina china protege corredor de migraciones de ballenas en el Pacífico Occidental</h2>
+          <div class="tarjeta-comentario">
+            <p>China estableció una zona marina protegida de 850,000 kilómetros cuadrados en el Pacífico Occidental diseñada específicamente para proteger rutas migratorias de ballenas grises y otras especies amenazadas, convirtiéndose en uno de los mayores compromisos de conservación oceánica de Beijing. La iniciativa combina investigación china sobre ecología marina con regulación de tráfico de buques y pesca, demostrando capacidad estatal de gobernanza ambiental de escala masiva. Este movimiento también posiciona a China favorablemente en narrativas globales de sostenibilidad ambiental, contrapesando críticas sobre contaminación. El programa ilustra cómo consideraciones ambientales, diplomacia internacional y liderazgo de imagen se entrelazan en la estrategia nacional.</p>
+          </div>
+          <div class="tarjeta-pie">
+            <span class="fuente-nombre">📰 China Daily</span>
+            <a href="https://www.chinadaily.com.cn" class="enlace-fuente" target="_blank" rel="noopener">
+              Leer artículo original →
+            </a>
+          </div>
+        </article>
+</main>
+
+<footer class="pie">
+  <div class="pie-contenido">
+    <h3>Fuentes consultadas en esta edición</h3>
+    <ul>
+      <li><a href="https://www.caixinglobal.com" target="_blank" rel="noopener">Caixin Global — China acelera desarrollo de semiconductores nacionales con nueva inversión estatal</a></li><li><a href="https://www.sixthtone.com" target="_blank" rel="noopener">Sixth Tone — Festival de cine de Beijing 2026 celebra récord de películas chinas independientes</a></li><li><a href="https://www.technode.com" target="_blank" rel="noopener">TechNode — Alianza de empresas chinas impulsa estándar global de baterías de estado sólido</a></li><li><a href="https://www.chinadaily.com.cn" target="_blank" rel="noopener">China Daily — Estudio revela descenso de expectativa de vida laboral entre jóvenes chinos profesionales</a></li><li><a href="https://www.xinhuanet.com" target="_blank" rel="noopener">Xinhua News Agency — Institutos científicos chinos logran avance en fusión nuclear de temperatura moderada</a></li><li><a href="https://www.globaltimes.cn" target="_blank" rel="noopener">Global Times — China expande iniciativas de intercambio cultural con América Latina durante gira diplomática</a></li><li><a href="https://www.caixinglobal.com" target="_blank" rel="noopener">Caixin Global — Empresas chinas de logística aéreo alcanzan récord de rutas internacionales operadas</a></li><li><a href="https://www.technode.com" target="_blank" rel="noopener">TechNode — Universidades chinas lideran nuevas métricas de investigación en inteligencia artificial aplicada</a></li><li><a href="https://www.sixthtone.com" target="_blank" rel="noopener">Sixth Tone — Gobiernos locales chinos intensifican protección legal de derechos de trabajadores en plataformas digitales</a></li><li><a href="https://www.chinadaily.com.cn" target="_blank" rel="noopener">China Daily — Iniciativa de conservación marina china protege corredor de migraciones de ballenas en el Pacífico Occidental</a></li>
+    </ul>
+    <div class="pie-creditos">
+      China Hoy · Edición 2026-12-08 · Generado automáticamente con IA ·
+      Las opiniones expresadas son editoriales y no representan posiciones oficiales.
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>
