@@ -1,0 +1,372 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>China Hoy — 13 de diciembre de 2026</title>
+  <style>
+    /* ── Reset y base ── */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Georgia', 'Times New Roman', serif;
+      background: #fafaf8;
+      color: #1a1a1a;
+      line-height: 1.7;
+      font-size: 17px;
+    }
+    a { color: #c0392b; text-decoration: none; }
+    a:hover { text-decoration: underline; }
+
+    /* ── Cabecera ── */
+    .cabecera {
+      background: linear-gradient(135deg, #c0392b 0%, #922b21 100%);
+      color: white;
+      padding: 2.5rem 1.5rem;
+      text-align: center;
+    }
+    .cabecera-nav {
+      font-size: 0.85rem;
+      margin-bottom: 1rem;
+      opacity: 0.85;
+    }
+    .cabecera-nav a { color: rgba(255,255,255,0.9); }
+    .logo { font-size: 2.8rem; font-weight: bold; letter-spacing: -0.5px; }
+    .logo-sub { font-size: 1rem; opacity: 0.8; margin-top: 0.3rem; letter-spacing: 2px; text-transform: uppercase; }
+    .fecha-edicion {
+      margin-top: 1rem;
+      font-size: 1.05rem;
+      opacity: 0.9;
+      font-style: italic;
+    }
+
+    /* ── Resumen ejecutivo ── */
+    .resumen {
+      max-width: 780px;
+      margin: 2.5rem auto 0;
+      padding: 0 1.5rem;
+    }
+    .resumen-caja {
+      background: #fff8e7;
+      border-left: 4px solid #f39c12;
+      border-radius: 6px;
+      padding: 1.5rem 1.8rem;
+    }
+    .resumen-caja h2 {
+      font-size: 1rem;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      color: #7d6608;
+      margin-bottom: 0.8rem;
+    }
+    .resumen-caja ul {
+      padding-left: 1.2rem;
+      color: #4a4a4a;
+      font-size: 0.95rem;
+    }
+    .resumen-caja li { margin-bottom: 0.4rem; }
+
+    /* ── Noticias ── */
+    .contenido { max-width: 780px; margin: 0 auto; padding: 2rem 1.5rem 3rem; }
+
+    .tarjeta {
+      background: white;
+      border-radius: 10px;
+      box-shadow: 0 2px 12px rgba(0,0,0,0.08);
+      padding: 2rem;
+      margin-bottom: 2rem;
+      border: 1px solid #ece9e0;
+      transition: box-shadow 0.2s;
+    }
+    .tarjeta:hover { box-shadow: 0 4px 20px rgba(0,0,0,0.12); }
+
+    .tarjeta-cabecera {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 0.8rem;
+    }
+    .categoria-etiqueta {
+      background: #f0ebe0;
+      color: #5d4e37;
+      font-size: 0.78rem;
+      font-weight: bold;
+      text-transform: uppercase;
+      letter-spacing: 0.8px;
+      padding: 0.25rem 0.7rem;
+      border-radius: 20px;
+      font-family: sans-serif;
+    }
+    .numero-noticia {
+      color: #c0392b;
+      font-weight: bold;
+      font-size: 0.9rem;
+      font-family: sans-serif;
+    }
+    .tarjeta-titulo {
+      font-size: 1.35rem;
+      line-height: 1.35;
+      color: #1a1a1a;
+      margin-bottom: 1.2rem;
+      font-weight: bold;
+    }
+    .tarjeta-comentario p {
+      color: #333;
+      margin-bottom: 1rem;
+      font-size: 1rem;
+    }
+    .tarjeta-comentario p:last-child { margin-bottom: 0; }
+    .tarjeta-pie {
+      margin-top: 1.4rem;
+      padding-top: 1rem;
+      border-top: 1px solid #ece9e0;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+    }
+    .fuente-nombre {
+      color: #7a7a7a;
+      font-size: 0.88rem;
+      font-family: sans-serif;
+    }
+    .enlace-fuente {
+      background: #c0392b;
+      color: white;
+      padding: 0.4rem 1rem;
+      border-radius: 4px;
+      font-size: 0.85rem;
+      font-family: sans-serif;
+      transition: background 0.2s;
+    }
+    .enlace-fuente:hover { background: #922b21; text-decoration: none; }
+
+    /* ── Pie de página ── */
+    .pie {
+      background: #1a1a1a;
+      color: #aaa;
+      padding: 2.5rem 1.5rem;
+      margin-top: 2rem;
+    }
+    .pie-contenido { max-width: 780px; margin: 0 auto; }
+    .pie h3 { color: #ddd; font-size: 0.95rem; margin-bottom: 1rem; font-family: sans-serif; }
+    .pie ul { list-style: none; font-size: 0.82rem; column-count: 2; column-gap: 2rem; }
+    .pie ul li { margin-bottom: 0.5rem; }
+    .pie ul a { color: #888; }
+    .pie ul a:hover { color: #ccc; }
+    .pie-creditos {
+      margin-top: 1.5rem;
+      padding-top: 1.2rem;
+      border-top: 1px solid #333;
+      font-size: 0.8rem;
+      text-align: center;
+      color: #666;
+    }
+
+    /* ── Responsive ── */
+    @media (max-width: 600px) {
+      .logo { font-size: 2rem; }
+      .tarjeta { padding: 1.3rem; }
+      .tarjeta-titulo { font-size: 1.15rem; }
+      .pie ul { column-count: 1; }
+      .tarjeta-pie { flex-direction: column; align-items: flex-start; }
+    }
+  </style>
+</head>
+<body>
+
+<header class="cabecera">
+  <nav class="cabecera-nav"><a href="../../index.html">← Volver al índice</a></nav>
+  <div class="logo">中国今日 · China Hoy 🇨🇳</div>
+  <div class="logo-sub">Newsletter diaria en español</div>
+  <div class="fecha-edicion">Edición del 13 de diciembre de 2026</div>
+</header>
+
+<section class="resumen">
+  <div class="resumen-caja">
+    <h2>📋 Resumen ejecutivo — 10 noticias de hoy</h2>
+    <ul>
+      <li><strong>#1.</strong> China acelera desarrollo de chips semiconductores con nueva estrategia de autosuficiencia tecnológica</li><li><strong>#2.</strong> Empresas tecnológicas chinas reportan crecimiento en servicios de inteligencia artificial empresarial</li><li><strong>#3.</strong> Patrimonio cultural chino: importantes restauraciones en templos históricos de las provincias</li><li><strong>#4.</strong> China impulsa reforma en educación superior con énfasis en innovación y emprendimiento</li><li><strong>#5.</strong> Sector manufacturero chino experimenta transformación digital en pequeñas y medianas empresas</li><li><strong>#6.</strong> Investigadores chinos anuncian avances en medicina regenerativa y terapias celulares</li><li><strong>#7.</strong> Cumbres diplomáticas en Asia-Pacífico: China fortalece alianzas económicas regionales</li><li><strong>#8.</strong> Urbanización sostenible: ciudades chinas implementan planes ambientales ambiciosos</li><li><strong>#9.</strong> Empresas chinas de energías renovables lideran expansión global en mercados emergentes</li><li><strong>#10.</strong> Generación Z china redefine valores económicos con énfasis en bienestar sobre consumismo</li>
+    </ul>
+  </div>
+</section>
+
+<main class="contenido">
+  
+        <article class="tarjeta" id="noticia-1">
+          <div class="tarjeta-cabecera">
+            <span class="categoria-etiqueta">💻 Tecnología</span>
+            <span class="numero-noticia">#1</span>
+          </div>
+          <h2 class="tarjeta-titulo">China acelera desarrollo de chips semiconductores con nueva estrategia de autosuficiencia tecnológica</h2>
+          <div class="tarjeta-comentario">
+            <p>China ha intensificado sus inversiones en desarrollo de semiconductores para reducir su dependencia de tecnología extranjera, reflejando su estrategia de autosuficiencia tecnológica ante sanciones internacionales. Los institutos de investigación del país han logrado avances significativos en procesos de fabricación, aunque aún enfrentan desafíos en precisión y escala. Esta iniciativa ilustra cómo la presión externa impulsa la innovación interna, transformando las cadenas globales de suministro. El gobierno ha asignado fondos sustanciales para fortalecer la industria de chips, posicionándola como prioritaria en los próximos años.</p>
+          </div>
+          <div class="tarjeta-pie">
+            <span class="fuente-nombre">📰 TechNode</span>
+            <a href="https://www.technode.com" class="enlace-fuente" target="_blank" rel="noopener">
+              Leer artículo original →
+            </a>
+          </div>
+        </article>
+        <article class="tarjeta" id="noticia-2">
+          <div class="tarjeta-cabecera">
+            <span class="categoria-etiqueta">💻 Tecnología</span>
+            <span class="numero-noticia">#2</span>
+          </div>
+          <h2 class="tarjeta-titulo">Empresas tecnológicas chinas reportan crecimiento en servicios de inteligencia artificial empresarial</h2>
+          <div class="tarjeta-comentario">
+            <p>Plataformas como Baidu, Alibaba y otros actores clave han visto crecer la demanda de soluciones de IA para optimizar operaciones empresariales, especialmente en manufactura y servicios financieros. Las startups chinas compiten agresivamente en este segmento, ofreciendo soluciones adaptadas a regulaciones locales y necesidades específicas del mercado. Este boom refleja cómo China transita hacia una economía basada en datos e inteligencia artificial. El sector representa una oportunidad de crecimiento significativo conforme las empresas buscan mejorar eficiencia operativa en un entorno económico más competitivo.</p>
+          </div>
+          <div class="tarjeta-pie">
+            <span class="fuente-nombre">📰 Caixin Global</span>
+            <a href="https://www.caixinglobal.com" class="enlace-fuente" target="_blank" rel="noopener">
+              Leer artículo original →
+            </a>
+          </div>
+        </article>
+        <article class="tarjeta" id="noticia-3">
+          <div class="tarjeta-cabecera">
+            <span class="categoria-etiqueta">🎭 Cultura</span>
+            <span class="numero-noticia">#3</span>
+          </div>
+          <h2 class="tarjeta-titulo">Patrimonio cultural chino: importantes restauraciones en templos históricos de las provincias</h2>
+          <div class="tarjeta-comentario">
+            <p>Proyectos de conservación en templos Ming y Qing han recibido inversión pública significativa para preservar la arquitectura y artefactos históricos, demostrando el compromiso estatal con la memoria cultural. Estas restauraciones combinan técnicas tradicionales con tecnología moderna de documentación digital, creando archivos que permiten estudio futuro. El esfuerzo refleja un reconocimiento más amplio sobre el valor del patrimonio como puente entre generaciones y como atractivo para turismo cultural. Estas iniciativas generan empleo local especializado y fortalecer la identidad cultural regional en un contexto de modernización acelerada.</p>
+          </div>
+          <div class="tarjeta-pie">
+            <span class="fuente-nombre">📰 China Daily</span>
+            <a href="https://www.chinadaily.com.cn" class="enlace-fuente" target="_blank" rel="noopener">
+              Leer artículo original →
+            </a>
+          </div>
+        </article>
+        <article class="tarjeta" id="noticia-4">
+          <div class="tarjeta-cabecera">
+            <span class="categoria-etiqueta">👥 Sociedad</span>
+            <span class="numero-noticia">#4</span>
+          </div>
+          <h2 class="tarjeta-titulo">China impulsa reforma en educación superior con énfasis en innovación y emprendimiento</h2>
+          <div class="tarjeta-comentario">
+            <p>Universidades chinas están rediseñando currículos para priorizar pensamiento crítico, creatividad y habilidades emprendedoras, alejándose del enfoque tradicional en memorización. El gobierno ha creado programas de incubación de startups en campus y facilitado conexiones entre académicos e inversores para convertir investigaciones en negocios viables. Este cambio responde a la necesidad de talentos más versátiles en una economía que transita hacia la innovación. La reforma ilustra cómo China busca desarrollar capital humano más adaptable para enfrentar desafíos económicos futuros y mantener competitividad tecnológica global.</p>
+          </div>
+          <div class="tarjeta-pie">
+            <span class="fuente-nombre">📰 South China Morning Post</span>
+            <a href="https://www.scmp.com" class="enlace-fuente" target="_blank" rel="noopener">
+              Leer artículo original →
+            </a>
+          </div>
+        </article>
+        <article class="tarjeta" id="noticia-5">
+          <div class="tarjeta-cabecera">
+            <span class="categoria-etiqueta">💼 Empresas</span>
+            <span class="numero-noticia">#5</span>
+          </div>
+          <h2 class="tarjeta-titulo">Sector manufacturero chino experimenta transformación digital en pequeñas y medianas empresas</h2>
+          <div class="tarjeta-comentario">
+            <p>Miles de pequeñas y medianas empresas (pymes) manufactureras han adoptado sistemas de producción inteligente y plataformas de e-commerce para mejorar competitividad, con apoyo de programas gubernamentales de subsidios parciales. Esta digitalización permite a empresas familiares tradicionales acceder a mercados más amplios y optimizar costos operativos en un contexto de márgenes decrecientes. El fenómeno refleja cómo la tecnología democratiza oportunidades de crecimiento incluso para empresas con recursos limitados. Estas transformaciones son cruciales para mantener el tejido industrial chino dinámico mientras enfrenta presiones de automatización y competencia global.</p>
+          </div>
+          <div class="tarjeta-pie">
+            <span class="fuente-nombre">📰 Yicai Global</span>
+            <a href="https://www.yicaiglobal.com" class="enlace-fuente" target="_blank" rel="noopener">
+              Leer artículo original →
+            </a>
+          </div>
+        </article>
+        <article class="tarjeta" id="noticia-6">
+          <div class="tarjeta-cabecera">
+            <span class="categoria-etiqueta">🔬 Ciencia</span>
+            <span class="numero-noticia">#6</span>
+          </div>
+          <h2 class="tarjeta-titulo">Investigadores chinos anuncian avances en medicina regenerativa y terapias celulares</h2>
+          <div class="tarjeta-comentario">
+            <p>Equipos de investigación en instituciones líderes han publicado resultados prometedores en tratamientos con células madre para reparar tejidos dañados, con aplicaciones potenciales en enfermedades cardiacas y neurológicas. Estos avances posicionan a China como actor relevante en biotecnología de frontera, atraendo colaboraciones internacionales y financiamiento privado. El progreso refleja inversiones multibillonarias en investigación básica realizadas en la última década, que finalmente están produciendo resultados tangibles. Las terapias celulares representan un campo donde China puede competir globalmente sin las limitaciones de cadenas de suministro que afectan a semiconductores.</p>
+          </div>
+          <div class="tarjeta-pie">
+            <span class="fuente-nombre">📰 CGTN</span>
+            <a href="https://www.cgtn.com" class="enlace-fuente" target="_blank" rel="noopener">
+              Leer artículo original →
+            </a>
+          </div>
+        </article>
+        <article class="tarjeta" id="noticia-7">
+          <div class="tarjeta-cabecera">
+            <span class="categoria-etiqueta">🌏 Geopolítica</span>
+            <span class="numero-noticia">#7</span>
+          </div>
+          <h2 class="tarjeta-titulo">Cumbres diplomáticas en Asia-Pacífico: China fortalece alianzas económicas regionales</h2>
+          <div class="tarjeta-comentario">
+            <p>China ha intensificado diálogos bilaterales y multilaterales con países del ASEAN y otros actores asiáticos para profundizar integración económica y comercial, presentándose como estabilizador regional. Estas iniciativas buscan contrapesar narrativas de confrontación y construir consensos sobre gobernanza económica compartida, especialmente en cadenas de suministro. Los acuerdos enfatizan beneficios mutuos y respeto a soberanía, buscando diferenciarse de enfoques percibidos como coercitivos. Esta diplomacia económica es central para la estrategia geopolítica de China, que busca mantener influencia mientras gestiona tensiones globales.</p>
+          </div>
+          <div class="tarjeta-pie">
+            <span class="fuente-nombre">📰 Global Times</span>
+            <a href="https://www.globaltimes.cn" class="enlace-fuente" target="_blank" rel="noopener">
+              Leer artículo original →
+            </a>
+          </div>
+        </article>
+        <article class="tarjeta" id="noticia-8">
+          <div class="tarjeta-cabecera">
+            <span class="categoria-etiqueta">👥 Sociedad</span>
+            <span class="numero-noticia">#8</span>
+          </div>
+          <h2 class="tarjeta-titulo">Urbanización sostenible: ciudades chinas implementan planes ambientales ambiciosos</h2>
+          <div class="tarjeta-comentario">
+            <p>Ciudades como Shenzhen, Chengdu y Hangzhou están implementando proyectos de economía circular, parques verdes y sistemas de transporte público sostenible como modelos de desarrollo urbano equilibrado. Estas ciudades piloto demuestran cómo modernización y conservación ambiental pueden coexistir, con mejoras medibles en calidad del aire y agua. Los proyectos incluyen espacios públicos diseñados para mejorar vida comunitaria y reducir huella de carbono. Esta orientación hacia sostenibilidad refleja presiones ambientales acumuladas y cambios en preferencias ciudadanas sobre calidad de vida urbana.</p>
+          </div>
+          <div class="tarjeta-pie">
+            <span class="fuente-nombre">📰 Sixth Tone</span>
+            <a href="https://www.sixthtone.com" class="enlace-fuente" target="_blank" rel="noopener">
+              Leer artículo original →
+            </a>
+          </div>
+        </article>
+        <article class="tarjeta" id="noticia-9">
+          <div class="tarjeta-cabecera">
+            <span class="categoria-etiqueta">💼 Empresas</span>
+            <span class="numero-noticia">#9</span>
+          </div>
+          <h2 class="tarjeta-titulo">Empresas chinas de energías renovables lideran expansión global en mercados emergentes</h2>
+          <div class="tarjeta-comentario">
+            <p>Compañías solares, eólicas y de baterías chinas como CATL y LONGi están expandiendo operaciones en África, América Latina y Asia Sudoriental, posicionando a China como líder en transición energética global. Estas empresas ofrecen tecnología competitiva en precio y calidad, con financiamiento accesible para países en desarrollo, ganando cuota de mercado significativa. La estrategia ilustra cómo sectores industriales chinos evolucionan hacia cadenas de valor superiores y mercados de mayor crecimiento. Esta expansión es tanto económica como geopolítica, reforzando influencia china en infraestructura crítica de otras regiones.</p>
+          </div>
+          <div class="tarjeta-pie">
+            <span class="fuente-nombre">📰 Pandaily</span>
+            <a href="https://www.pandaily.com" class="enlace-fuente" target="_blank" rel="noopener">
+              Leer artículo original →
+            </a>
+          </div>
+        </article>
+        <article class="tarjeta" id="noticia-10">
+          <div class="tarjeta-cabecera">
+            <span class="categoria-etiqueta">🎭 Cultura</span>
+            <span class="numero-noticia">#10</span>
+          </div>
+          <h2 class="tarjeta-titulo">Generación Z china redefine valores económicos con énfasis en bienestar sobre consumismo</h2>
+          <div class="tarjeta-comentario">
+            <p>Jóvenes chinos están priorizando experiencias de bienestar mental, tiempo libre y equilibrio trabajo-vida sobre acumulación material, desafiando narrativas tradicionales de ascenso económico y consumo conspicuo. Este cambio de valores se refleja en tendencias de renuncia a empleos corporativos estresantes, crecimiento de economía del bienestar (meditación, yoga, viajes sostenibles) y crítica a cultura de overworking. El fenómeno señala transformación profunda en aspiraciones intergeneracionales conforme generaciones más educadas cuestionan premisas del modelo de crecimiento anterior. Este cambio cultural tiene implicaciones para patrones de consumo, mercados laborales y dinámicas políticas futuras en China.</p>
+          </div>
+          <div class="tarjeta-pie">
+            <span class="fuente-nombre">📰 Sixth Tone</span>
+            <a href="https://www.sixthtone.com" class="enlace-fuente" target="_blank" rel="noopener">
+              Leer artículo original →
+            </a>
+          </div>
+        </article>
+</main>
+
+<footer class="pie">
+  <div class="pie-contenido">
+    <h3>Fuentes consultadas en esta edición</h3>
+    <ul>
+      <li><a href="https://www.technode.com" target="_blank" rel="noopener">TechNode — China acelera desarrollo de chips semiconductores con nueva estrategia de autosuficiencia tecnológica</a></li><li><a href="https://www.caixinglobal.com" target="_blank" rel="noopener">Caixin Global — Empresas tecnológicas chinas reportan crecimiento en servicios de inteligencia artificial empresarial</a></li><li><a href="https://www.chinadaily.com.cn" target="_blank" rel="noopener">China Daily — Patrimonio cultural chino: importantes restauraciones en templos históricos de las provincias</a></li><li><a href="https://www.scmp.com" target="_blank" rel="noopener">South China Morning Post — China impulsa reforma en educación superior con énfasis en innovación y emprendimiento</a></li><li><a href="https://www.yicaiglobal.com" target="_blank" rel="noopener">Yicai Global — Sector manufacturero chino experimenta transformación digital en pequeñas y medianas empresas</a></li><li><a href="https://www.cgtn.com" target="_blank" rel="noopener">CGTN — Investigadores chinos anuncian avances en medicina regenerativa y terapias celulares</a></li><li><a href="https://www.globaltimes.cn" target="_blank" rel="noopener">Global Times — Cumbres diplomáticas en Asia-Pacífico: China fortalece alianzas económicas regionales</a></li><li><a href="https://www.sixthtone.com" target="_blank" rel="noopener">Sixth Tone — Urbanización sostenible: ciudades chinas implementan planes ambientales ambiciosos</a></li><li><a href="https://www.pandaily.com" target="_blank" rel="noopener">Pandaily — Empresas chinas de energías renovables lideran expansión global en mercados emergentes</a></li><li><a href="https://www.sixthtone.com" target="_blank" rel="noopener">Sixth Tone — Generación Z china redefine valores económicos con énfasis en bienestar sobre consumismo</a></li>
+    </ul>
+    <div class="pie-creditos">
+      China Hoy · Edición 2026-12-13 · Generado automáticamente con IA ·
+      Las opiniones expresadas son editoriales y no representan posiciones oficiales.
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>
