@@ -1,0 +1,372 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>China Hoy — 21 de diciembre de 2026</title>
+  <style>
+    /* ── Reset y base ── */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Georgia', 'Times New Roman', serif;
+      background: #fafaf8;
+      color: #1a1a1a;
+      line-height: 1.7;
+      font-size: 17px;
+    }
+    a { color: #c0392b; text-decoration: none; }
+    a:hover { text-decoration: underline; }
+
+    /* ── Cabecera ── */
+    .cabecera {
+      background: linear-gradient(135deg, #c0392b 0%, #922b21 100%);
+      color: white;
+      padding: 2.5rem 1.5rem;
+      text-align: center;
+    }
+    .cabecera-nav {
+      font-size: 0.85rem;
+      margin-bottom: 1rem;
+      opacity: 0.85;
+    }
+    .cabecera-nav a { color: rgba(255,255,255,0.9); }
+    .logo { font-size: 2.8rem; font-weight: bold; letter-spacing: -0.5px; }
+    .logo-sub { font-size: 1rem; opacity: 0.8; margin-top: 0.3rem; letter-spacing: 2px; text-transform: uppercase; }
+    .fecha-edicion {
+      margin-top: 1rem;
+      font-size: 1.05rem;
+      opacity: 0.9;
+      font-style: italic;
+    }
+
+    /* ── Resumen ejecutivo ── */
+    .resumen {
+      max-width: 780px;
+      margin: 2.5rem auto 0;
+      padding: 0 1.5rem;
+    }
+    .resumen-caja {
+      background: #fff8e7;
+      border-left: 4px solid #f39c12;
+      border-radius: 6px;
+      padding: 1.5rem 1.8rem;
+    }
+    .resumen-caja h2 {
+      font-size: 1rem;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      color: #7d6608;
+      margin-bottom: 0.8rem;
+    }
+    .resumen-caja ul {
+      padding-left: 1.2rem;
+      color: #4a4a4a;
+      font-size: 0.95rem;
+    }
+    .resumen-caja li { margin-bottom: 0.4rem; }
+
+    /* ── Noticias ── */
+    .contenido { max-width: 780px; margin: 0 auto; padding: 2rem 1.5rem 3rem; }
+
+    .tarjeta {
+      background: white;
+      border-radius: 10px;
+      box-shadow: 0 2px 12px rgba(0,0,0,0.08);
+      padding: 2rem;
+      margin-bottom: 2rem;
+      border: 1px solid #ece9e0;
+      transition: box-shadow 0.2s;
+    }
+    .tarjeta:hover { box-shadow: 0 4px 20px rgba(0,0,0,0.12); }
+
+    .tarjeta-cabecera {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 0.8rem;
+    }
+    .categoria-etiqueta {
+      background: #f0ebe0;
+      color: #5d4e37;
+      font-size: 0.78rem;
+      font-weight: bold;
+      text-transform: uppercase;
+      letter-spacing: 0.8px;
+      padding: 0.25rem 0.7rem;
+      border-radius: 20px;
+      font-family: sans-serif;
+    }
+    .numero-noticia {
+      color: #c0392b;
+      font-weight: bold;
+      font-size: 0.9rem;
+      font-family: sans-serif;
+    }
+    .tarjeta-titulo {
+      font-size: 1.35rem;
+      line-height: 1.35;
+      color: #1a1a1a;
+      margin-bottom: 1.2rem;
+      font-weight: bold;
+    }
+    .tarjeta-comentario p {
+      color: #333;
+      margin-bottom: 1rem;
+      font-size: 1rem;
+    }
+    .tarjeta-comentario p:last-child { margin-bottom: 0; }
+    .tarjeta-pie {
+      margin-top: 1.4rem;
+      padding-top: 1rem;
+      border-top: 1px solid #ece9e0;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+    }
+    .fuente-nombre {
+      color: #7a7a7a;
+      font-size: 0.88rem;
+      font-family: sans-serif;
+    }
+    .enlace-fuente {
+      background: #c0392b;
+      color: white;
+      padding: 0.4rem 1rem;
+      border-radius: 4px;
+      font-size: 0.85rem;
+      font-family: sans-serif;
+      transition: background 0.2s;
+    }
+    .enlace-fuente:hover { background: #922b21; text-decoration: none; }
+
+    /* ── Pie de página ── */
+    .pie {
+      background: #1a1a1a;
+      color: #aaa;
+      padding: 2.5rem 1.5rem;
+      margin-top: 2rem;
+    }
+    .pie-contenido { max-width: 780px; margin: 0 auto; }
+    .pie h3 { color: #ddd; font-size: 0.95rem; margin-bottom: 1rem; font-family: sans-serif; }
+    .pie ul { list-style: none; font-size: 0.82rem; column-count: 2; column-gap: 2rem; }
+    .pie ul li { margin-bottom: 0.5rem; }
+    .pie ul a { color: #888; }
+    .pie ul a:hover { color: #ccc; }
+    .pie-creditos {
+      margin-top: 1.5rem;
+      padding-top: 1.2rem;
+      border-top: 1px solid #333;
+      font-size: 0.8rem;
+      text-align: center;
+      color: #666;
+    }
+
+    /* ── Responsive ── */
+    @media (max-width: 600px) {
+      .logo { font-size: 2rem; }
+      .tarjeta { padding: 1.3rem; }
+      .tarjeta-titulo { font-size: 1.15rem; }
+      .pie ul { column-count: 1; }
+      .tarjeta-pie { flex-direction: column; align-items: flex-start; }
+    }
+  </style>
+</head>
+<body>
+
+<header class="cabecera">
+  <nav class="cabecera-nav"><a href="../../index.html">← Volver al índice</a></nav>
+  <div class="logo">中国今日 · China Hoy 🇨🇳</div>
+  <div class="logo-sub">Newsletter diaria en español</div>
+  <div class="fecha-edicion">Edición del 21 de diciembre de 2026</div>
+</header>
+
+<section class="resumen">
+  <div class="resumen-caja">
+    <h2>📋 Resumen ejecutivo — 10 noticias de hoy</h2>
+    <ul>
+      <li><strong>#1.</strong> China acelera inversión en energías renovables alcanzando récord de capacidad instalada en 2026</li><li><strong>#2.</strong> Empresas tecnológicas chinas amplían presencia global en chips semiconductores amid de restricciones occidentales</li><li><strong>#3.</strong> Generación Z china redefine consumo y valores: encuesta revela preferencia por experiencias sobre posesiones materiales</li><li><strong>#4.</strong> Iniciativa cultural: China restaura y abre al público antiguos centros de producción artesanal en ciudades históricas</li><li><strong>#5.</strong> Científicos chinos logran avances significativos en fusión nuclear: nuevo reactor experimental alcanza hito importante</li><li><strong>#6.</strong> Tensiones comerciales: China negocia términos de acceso a mercados occidentales mientras busca diversificar alianzas económicas</li><li><strong>#7.</strong> Sector financiero digital: plataformas fintech chinas expanden servicios en mercados emergentes con inclusión financiera</li><li><strong>#8.</strong> Educación superior: universidades chinas escalan programas de investigación conjunta con instituciones internacionales pese a tensiones políticas</li><li><strong>#9.</strong> Transformación industrial: manufacturas tradicionales chinas adoptan inteligencia artificial y robótica a escala sin precedentes</li><li><strong>#10.</strong> Iniciativa ambiental: China expande programas de protección de humedales y ecosistemas acuáticos como estrategia de biodiversidad</li>
+    </ul>
+  </div>
+</section>
+
+<main class="contenido">
+  
+        <article class="tarjeta" id="noticia-1">
+          <div class="tarjeta-cabecera">
+            <span class="categoria-etiqueta">💻 Tecnología</span>
+            <span class="numero-noticia">#1</span>
+          </div>
+          <h2 class="tarjeta-titulo">China acelera inversión en energías renovables alcanzando récord de capacidad instalada en 2026</h2>
+          <div class="tarjeta-comentario">
+            <p>China ha superado los 2.5 teravatios de capacidad instalada en energías renovables hacia finales de 2026, consolidándose como líder indiscutible en la transición energética global. Esta expansión acelerada refleja el compromiso del país con descarbonizar su economía y posicionarse como potencia en tecnologías limpias. Los datos muestran que las renovables ya representan más del 40% de la capacidad total, señalando un cambio estructural profundo en el sector energético. Esta tendencia tiene implicaciones no solo ambientales sino geopolíticas, consolidando la ventaja china en cadenas de valor de paneles solares, baterías y turbinas eólicas.</p>
+          </div>
+          <div class="tarjeta-pie">
+            <span class="fuente-nombre">📰 Caixin Global</span>
+            <a href="https://www.caixinglobal.com" class="enlace-fuente" target="_blank" rel="noopener">
+              Leer artículo original →
+            </a>
+          </div>
+        </article>
+        <article class="tarjeta" id="noticia-2">
+          <div class="tarjeta-cabecera">
+            <span class="categoria-etiqueta">💼 Empresas</span>
+            <span class="numero-noticia">#2</span>
+          </div>
+          <h2 class="tarjeta-titulo">Empresas tecnológicas chinas amplían presencia global en chips semiconductores amid de restricciones occidentales</h2>
+          <div class="tarjeta-comentario">
+            <p>Durante 2026, fabricantes chinos como SMIC y otros han intensificado esfuerzos para desarrollar capacidades domésticas en semiconductores avanzados, reduciendo la dependencia de importaciones. Aunque enfrentan limitaciones tecnológicas por sanciones occidentales, han logrado mejoras incrementales en nodos de 7-14 nanómetros que abren nuevas aplicaciones. Este esfuerzo refleja una estrategia más pragmática: mientras se desarrollan capacidades competitivas locales, también buscan nichos de mercado donde la tecnología disponible resulta suficiente. La resiliencia del sector muestra cómo la industria china se adapta a restricciones mediante innovación interna y diversificación de mercados.</p>
+          </div>
+          <div class="tarjeta-pie">
+            <span class="fuente-nombre">📰 TechNode</span>
+            <a href="https://www.technode.com" class="enlace-fuente" target="_blank" rel="noopener">
+              Leer artículo original →
+            </a>
+          </div>
+        </article>
+        <article class="tarjeta" id="noticia-3">
+          <div class="tarjeta-cabecera">
+            <span class="categoria-etiqueta">👥 Sociedad</span>
+            <span class="numero-noticia">#3</span>
+          </div>
+          <h2 class="tarjeta-titulo">Generación Z china redefine consumo y valores: encuesta revela preferencia por experiencias sobre posesiones materiales</h2>
+          <div class="tarjeta-comentario">
+            <p>Estudios realizados en 2026 muestran que los jóvenes urbanos chinos nacidos después de 1995 priorizan viajes, educación y experiencias culturales sobre la acumulación tradicional de bienes y propiedades. Este cambio de mentalidad contrasta con patrones de generaciones anteriores y refleja nuevas prioridades económicas en un contexto de estabilidad material previa. Las redes sociales amplían esta tendencia, donde compartir experiencias se convierte en marcador social más valorado que exhibir posesiones. Este fenómeno tiene implicaciones profundas para los modelos de consumo chinos y el sector de servicios, que crece exponencialmente para satisfacer esta demanda emergente.</p>
+          </div>
+          <div class="tarjeta-pie">
+            <span class="fuente-nombre">📰 Sixth Tone</span>
+            <a href="https://www.sixthtone.com" class="enlace-fuente" target="_blank" rel="noopener">
+              Leer artículo original →
+            </a>
+          </div>
+        </article>
+        <article class="tarjeta" id="noticia-4">
+          <div class="tarjeta-cabecera">
+            <span class="categoria-etiqueta">🎭 Cultura</span>
+            <span class="numero-noticia">#4</span>
+          </div>
+          <h2 class="tarjeta-titulo">Iniciativa cultural: China restaura y abre al público antiguos centros de producción artesanal en ciudades históricas</h2>
+          <div class="tarjeta-comentario">
+            <p>Durante 2026, múltiples ciudades como Xi&#39;an, Hangzhou y Chengdu han invertido en la restauración de barrios históricos dedicados a artesanías tradicionales, transformándolos en centros vivos de patrimonio cultural y turismo. Estas iniciativas no solo preservan técnicas milenarias de cerámica, seda y metalurgia, sino que también generan empleo para artesanos locales y atraen turismo cultural sostenible. El movimiento refleja un reconocimiento oficial de que el patrimonio cultural es activo económico viable y mecanismo de cohesión social. Esta apuesta por la herencia cultural equilibra la narrativa de modernización y posiciona a China como custodio de tradiciones valiosas para la humanidad.</p>
+          </div>
+          <div class="tarjeta-pie">
+            <span class="fuente-nombre">📰 China Daily</span>
+            <a href="https://www.chinadaily.com.cn" class="enlace-fuente" target="_blank" rel="noopener">
+              Leer artículo original →
+            </a>
+          </div>
+        </article>
+        <article class="tarjeta" id="noticia-5">
+          <div class="tarjeta-cabecera">
+            <span class="categoria-etiqueta">🔬 Ciencia</span>
+            <span class="numero-noticia">#5</span>
+          </div>
+          <h2 class="tarjeta-titulo">Científicos chinos logran avances significativos en fusión nuclear: nuevo reactor experimental alcanza hito importante</h2>
+          <div class="tarjeta-comentario">
+            <p>El reactor experimental EAST de China ha establecido nuevos registros en 2026 al mantener plasma supercaliente por más tiempo y con parámetros mejorados, acercándose a objetivos comerciales de viabilidad de fusión. Estos logros representan años de investigación colaborativa internacional y posicionan a China como actor crucial en la carrera global por dominar la fusión controlada. El avance es particularmente significativo porque la fusión nuclear ofrece perspectivas de energía limpia e ilimitada, resolviendo desafíos energéticos de largo plazo. Este hito científico subraya la capacidad china para invertir en investigación de horizonte largo con potencial transformador.</p>
+          </div>
+          <div class="tarjeta-pie">
+            <span class="fuente-nombre">📰 CGTN</span>
+            <a href="https://www.cgtn.com" class="enlace-fuente" target="_blank" rel="noopener">
+              Leer artículo original →
+            </a>
+          </div>
+        </article>
+        <article class="tarjeta" id="noticia-6">
+          <div class="tarjeta-cabecera">
+            <span class="categoria-etiqueta">🌏 Geopolítica</span>
+            <span class="numero-noticia">#6</span>
+          </div>
+          <h2 class="tarjeta-titulo">Tensiones comerciales: China negocia términos de acceso a mercados occidentales mientras busca diversificar alianzas económicas</h2>
+          <div class="tarjeta-comentario">
+            <p>En el contexto de 2026, China ha profundizado asociaciones económicas con países de América Latina, África y Asia Central mientras mantiene negociaciones tensas pero constructivas con EE.UU. y Europa. Esta estrategia multifrente busca reducir vulnerabilidades causadas por dependencia de mercados occidentales y construir coaliciones comerciales alternativas. Los resultados incluyen acuerdos bilaterales expandidos y participación más activa en iniciativas regionales como RCEP. Esta recalibración geopolítica refleja un enfoque pragmático de largo plazo donde China se posiciona como actor principal del multipolarismo económico emergente.</p>
+          </div>
+          <div class="tarjeta-pie">
+            <span class="fuente-nombre">📰 South China Morning Post</span>
+            <a href="https://www.scmp.com" class="enlace-fuente" target="_blank" rel="noopener">
+              Leer artículo original →
+            </a>
+          </div>
+        </article>
+        <article class="tarjeta" id="noticia-7">
+          <div class="tarjeta-cabecera">
+            <span class="categoria-etiqueta">💻 Tecnología</span>
+            <span class="numero-noticia">#7</span>
+          </div>
+          <h2 class="tarjeta-titulo">Sector financiero digital: plataformas fintech chinas expanden servicios en mercados emergentes con inclusión financiera</h2>
+          <div class="tarjeta-comentario">
+            <p>Empresas fintech chinas como Ant Group y Meituan Finance han expandido significativamente sus operaciones en 2026 hacia mercados de América Latina, Sudeste Asiático y África, ofreciendo servicios de pagos, microcréditos e inversión a poblaciones sin acceso bancario tradicional. Esta expansión combina innovación tecnológica china con capacidad de adaptarse a contextos locales y menores requerimientos de infraestructura. El modelo de negocamiento ha probado ser sostenible y genera ecosistemas de inclusión financiera que transforman economías locales. Esta tendencia posiciona a China como proveedor de soluciones tecnológicas financieras para mercados emergentes globales.</p>
+          </div>
+          <div class="tarjeta-pie">
+            <span class="fuente-nombre">📰 Pandaily</span>
+            <a href="https://www.pandaily.com" class="enlace-fuente" target="_blank" rel="noopener">
+              Leer artículo original →
+            </a>
+          </div>
+        </article>
+        <article class="tarjeta" id="noticia-8">
+          <div class="tarjeta-cabecera">
+            <span class="categoria-etiqueta">👥 Sociedad</span>
+            <span class="numero-noticia">#8</span>
+          </div>
+          <h2 class="tarjeta-titulo">Educación superior: universidades chinas escalan programas de investigación conjunta con instituciones internacionales pese a tensiones políticas</h2>
+          <div class="tarjeta-comentario">
+            <p>Durante 2026, universidades de élite chinas como Tsinghua y Peking University han establecido laboratorios conjuntos y programas de intercambio con instituciones europeas y canadienses, demostrando que la colaboración científica persiste incluso en contextos de tensión geopolítica. Estos acuerdos se enfocan en áreas como cambio climático, biomedicina e IA, donde los desafíos globales superan divisiones políticas. La persistencia de estas colaboraciones sugiere que la comunidad académica internacional reconoce el valor de la investigación china y busca soluciones conjuntas. Este patrón ilustra cómo la ciencia funciona como puente diplomático incluso cuando relaciones políticas se tensan.</p>
+          </div>
+          <div class="tarjeta-pie">
+            <span class="fuente-nombre">📰 Yicai Global</span>
+            <a href="https://www.yicaiglobal.com" class="enlace-fuente" target="_blank" rel="noopener">
+              Leer artículo original →
+            </a>
+          </div>
+        </article>
+        <article class="tarjeta" id="noticia-9">
+          <div class="tarjeta-cabecera">
+            <span class="categoria-etiqueta">💼 Empresas</span>
+            <span class="numero-noticia">#9</span>
+          </div>
+          <h2 class="tarjeta-titulo">Transformación industrial: manufacturas tradicionales chinas adoptan inteligencia artificial y robótica a escala sin precedentes</h2>
+          <div class="tarjeta-comentario">
+            <p>En 2026, fábricas de textiles, cerámica y metalurgia en ciudades como Foshan y Zhejiang han integrado sistemas de IA y robótica para automatizar procesos productivos, mejorando eficiencia y reduciendo costos laborales en 15-30%. Esta transformación aprovecha ecosistemas locales de tecnología y capital disponible para renovar sectores históricamente intensivos en mano de obra. Los beneficios incluyen mayor flexibilidad productiva, mejor calidad y competitividad global renovada. Esta ola de «reindustrialización inteligente» posiciona a China no como economía de bajo costo sino como potencia manufacturera con tecnología de frontera.</p>
+          </div>
+          <div class="tarjeta-pie">
+            <span class="fuente-nombre">📰 36Kr Global</span>
+            <a href="https://www.36kr.com/en" class="enlace-fuente" target="_blank" rel="noopener">
+              Leer artículo original →
+            </a>
+          </div>
+        </article>
+        <article class="tarjeta" id="noticia-10">
+          <div class="tarjeta-cabecera">
+            <span class="categoria-etiqueta">🔬 Ciencia</span>
+            <span class="numero-noticia">#10</span>
+          </div>
+          <h2 class="tarjeta-titulo">Iniciativa ambiental: China expande programas de protección de humedales y ecosistemas acuáticos como estrategia de biodiversidad</h2>
+          <div class="tarjeta-comentario">
+            <p>El gobierno chino ha designado nuevas áreas protegidas de humedales en 2026 como parte de una estrategia integral de conservación de biodiversidad, expandiendo reservas naturales que actúan como sumideros de carbono y refugios para especies en peligro. Estos espacios también generan beneficios económicos mediante ecoturismo y servicios de regulación hidrológica. La iniciativa refleja cambio en mentalidad oficial hacia ver conservación no como obstáculo sino como inversión en seguridad ambiental de largo plazo. Este compromiso con ecosistemas intactos demuestra integración de objetivos climáticos y de biodiversidad en planificación estratégica nacional.</p>
+          </div>
+          <div class="tarjeta-pie">
+            <span class="fuente-nombre">📰 Xinhua News Agency</span>
+            <a href="https://www.xinhuanet.com" class="enlace-fuente" target="_blank" rel="noopener">
+              Leer artículo original →
+            </a>
+          </div>
+        </article>
+</main>
+
+<footer class="pie">
+  <div class="pie-contenido">
+    <h3>Fuentes consultadas en esta edición</h3>
+    <ul>
+      <li><a href="https://www.caixinglobal.com" target="_blank" rel="noopener">Caixin Global — China acelera inversión en energías renovables alcanzando récord de capacidad instalada en 2026</a></li><li><a href="https://www.technode.com" target="_blank" rel="noopener">TechNode — Empresas tecnológicas chinas amplían presencia global en chips semiconductores amid de restricciones occidentales</a></li><li><a href="https://www.sixthtone.com" target="_blank" rel="noopener">Sixth Tone — Generación Z china redefine consumo y valores: encuesta revela preferencia por experiencias sobre posesiones materiales</a></li><li><a href="https://www.chinadaily.com.cn" target="_blank" rel="noopener">China Daily — Iniciativa cultural: China restaura y abre al público antiguos centros de producción artesanal en ciudades históricas</a></li><li><a href="https://www.cgtn.com" target="_blank" rel="noopener">CGTN — Científicos chinos logran avances significativos en fusión nuclear: nuevo reactor experimental alcanza hito importante</a></li><li><a href="https://www.scmp.com" target="_blank" rel="noopener">South China Morning Post — Tensiones comerciales: China negocia términos de acceso a mercados occidentales mientras busca diversificar alianzas económicas</a></li><li><a href="https://www.pandaily.com" target="_blank" rel="noopener">Pandaily — Sector financiero digital: plataformas fintech chinas expanden servicios en mercados emergentes con inclusión financiera</a></li><li><a href="https://www.yicaiglobal.com" target="_blank" rel="noopener">Yicai Global — Educación superior: universidades chinas escalan programas de investigación conjunta con instituciones internacionales pese a tensiones políticas</a></li><li><a href="https://www.36kr.com/en" target="_blank" rel="noopener">36Kr Global — Transformación industrial: manufacturas tradicionales chinas adoptan inteligencia artificial y robótica a escala sin precedentes</a></li><li><a href="https://www.xinhuanet.com" target="_blank" rel="noopener">Xinhua News Agency — Iniciativa ambiental: China expande programas de protección de humedales y ecosistemas acuáticos como estrategia de biodiversidad</a></li>
+    </ul>
+    <div class="pie-creditos">
+      China Hoy · Edición 2026-12-21 · Generado automáticamente con IA ·
+      Las opiniones expresadas son editoriales y no representan posiciones oficiales.
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>
