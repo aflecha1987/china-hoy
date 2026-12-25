@@ -1,0 +1,356 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>China Hoy — 25 de diciembre de 2026</title>
+  <style>
+    /* ── Reset y base ── */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Georgia', 'Times New Roman', serif;
+      background: #fafaf8;
+      color: #1a1a1a;
+      line-height: 1.7;
+      font-size: 17px;
+    }
+    a { color: #c0392b; text-decoration: none; }
+    a:hover { text-decoration: underline; }
+
+    /* ── Cabecera ── */
+    .cabecera {
+      background: linear-gradient(135deg, #c0392b 0%, #922b21 100%);
+      color: white;
+      padding: 2.5rem 1.5rem;
+      text-align: center;
+    }
+    .cabecera-nav {
+      font-size: 0.85rem;
+      margin-bottom: 1rem;
+      opacity: 0.85;
+    }
+    .cabecera-nav a { color: rgba(255,255,255,0.9); }
+    .logo { font-size: 2.8rem; font-weight: bold; letter-spacing: -0.5px; }
+    .logo-sub { font-size: 1rem; opacity: 0.8; margin-top: 0.3rem; letter-spacing: 2px; text-transform: uppercase; }
+    .fecha-edicion {
+      margin-top: 1rem;
+      font-size: 1.05rem;
+      opacity: 0.9;
+      font-style: italic;
+    }
+
+    /* ── Resumen ejecutivo ── */
+    .resumen {
+      max-width: 780px;
+      margin: 2.5rem auto 0;
+      padding: 0 1.5rem;
+    }
+    .resumen-caja {
+      background: #fff8e7;
+      border-left: 4px solid #f39c12;
+      border-radius: 6px;
+      padding: 1.5rem 1.8rem;
+    }
+    .resumen-caja h2 {
+      font-size: 1rem;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      color: #7d6608;
+      margin-bottom: 0.8rem;
+    }
+    .resumen-caja ul {
+      padding-left: 1.2rem;
+      color: #4a4a4a;
+      font-size: 0.95rem;
+    }
+    .resumen-caja li { margin-bottom: 0.4rem; }
+
+    /* ── Noticias ── */
+    .contenido { max-width: 780px; margin: 0 auto; padding: 2rem 1.5rem 3rem; }
+
+    .tarjeta {
+      background: white;
+      border-radius: 10px;
+      box-shadow: 0 2px 12px rgba(0,0,0,0.08);
+      padding: 2rem;
+      margin-bottom: 2rem;
+      border: 1px solid #ece9e0;
+      transition: box-shadow 0.2s;
+    }
+    .tarjeta:hover { box-shadow: 0 4px 20px rgba(0,0,0,0.12); }
+
+    .tarjeta-cabecera {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 0.8rem;
+    }
+    .categoria-etiqueta {
+      background: #f0ebe0;
+      color: #5d4e37;
+      font-size: 0.78rem;
+      font-weight: bold;
+      text-transform: uppercase;
+      letter-spacing: 0.8px;
+      padding: 0.25rem 0.7rem;
+      border-radius: 20px;
+      font-family: sans-serif;
+    }
+    .numero-noticia {
+      color: #c0392b;
+      font-weight: bold;
+      font-size: 0.9rem;
+      font-family: sans-serif;
+    }
+    .tarjeta-titulo {
+      font-size: 1.35rem;
+      line-height: 1.35;
+      color: #1a1a1a;
+      margin-bottom: 1.2rem;
+      font-weight: bold;
+    }
+    .tarjeta-comentario p {
+      color: #333;
+      margin-bottom: 1rem;
+      font-size: 1rem;
+    }
+    .tarjeta-comentario p:last-child { margin-bottom: 0; }
+    .tarjeta-pie {
+      margin-top: 1.4rem;
+      padding-top: 1rem;
+      border-top: 1px solid #ece9e0;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+    }
+    .fuente-nombre {
+      color: #7a7a7a;
+      font-size: 0.88rem;
+      font-family: sans-serif;
+    }
+    .enlace-fuente {
+      background: #c0392b;
+      color: white;
+      padding: 0.4rem 1rem;
+      border-radius: 4px;
+      font-size: 0.85rem;
+      font-family: sans-serif;
+      transition: background 0.2s;
+    }
+    .enlace-fuente:hover { background: #922b21; text-decoration: none; }
+
+    /* ── Pie de página ── */
+    .pie {
+      background: #1a1a1a;
+      color: #aaa;
+      padding: 2.5rem 1.5rem;
+      margin-top: 2rem;
+    }
+    .pie-contenido { max-width: 780px; margin: 0 auto; }
+    .pie h3 { color: #ddd; font-size: 0.95rem; margin-bottom: 1rem; font-family: sans-serif; }
+    .pie ul { list-style: none; font-size: 0.82rem; column-count: 2; column-gap: 2rem; }
+    .pie ul li { margin-bottom: 0.5rem; }
+    .pie ul a { color: #888; }
+    .pie ul a:hover { color: #ccc; }
+    .pie-creditos {
+      margin-top: 1.5rem;
+      padding-top: 1.2rem;
+      border-top: 1px solid #333;
+      font-size: 0.8rem;
+      text-align: center;
+      color: #666;
+    }
+
+    /* ── Responsive ── */
+    @media (max-width: 600px) {
+      .logo { font-size: 2rem; }
+      .tarjeta { padding: 1.3rem; }
+      .tarjeta-titulo { font-size: 1.15rem; }
+      .pie ul { column-count: 1; }
+      .tarjeta-pie { flex-direction: column; align-items: flex-start; }
+    }
+  </style>
+</head>
+<body>
+
+<header class="cabecera">
+  <nav class="cabecera-nav"><a href="../../index.html">← Volver al índice</a></nav>
+  <div class="logo">中国今日 · China Hoy 🇨🇳</div>
+  <div class="logo-sub">Newsletter diaria en español</div>
+  <div class="fecha-edicion">Edición del 25 de diciembre de 2026</div>
+</header>
+
+<section class="resumen">
+  <div class="resumen-caja">
+    <h2>📋 Resumen ejecutivo — 9 noticias de hoy</h2>
+    <ul>
+      <li><strong>#1.</strong> Alibabaanuncios estrategia de transformación digital para el comercio minorista tradicional</li><li><strong>#2.</strong> Institutos científicos chinos logran avance importante en computación cuántica con nuevos qubits superconductores</li><li><strong>#3.</strong> Tensiones comerciales resurgen: nuevas restricciones estadounidenses a exportaciones de tecnología avanzada a China</li><li><strong>#4.</strong> Movimiento cultural chino: revitalización de patrimonio histórico en ciudades antiguas de la Ruta de la Seda</li><li><strong>#5.</strong> Reforma educativa: China integra educación artística y STEM en currículo escolar obligatorio</li><li><strong>#6.</strong> Empresas chinas de logística invierten en automatización y drones para entregas en áreas rurales</li><li><strong>#7.</strong> Consumo de lujos en China crece pero diversifica: preferencia por marcas locales y experiencias sobre bienes materiales</li><li><strong>#8.</strong> Iniciativa científica: China invierte en investigación de envejecimiento y medicina regenerativa</li><li><strong>#9.</strong> Brotes de conflictividad laboral en fábricas de manufactura sugieren tensiones crecientes sobre salarios y condiciones</li>
+    </ul>
+  </div>
+</section>
+
+<main class="contenido">
+  
+        <article class="tarjeta" id="noticia-1">
+          <div class="tarjeta-cabecera">
+            <span class="categoria-etiqueta">💼 Empresas</span>
+            <span class="numero-noticia">#1</span>
+          </div>
+          <h2 class="tarjeta-titulo">Alibabaanuncios estrategia de transformación digital para el comercio minorista tradicional</h2>
+          <div class="tarjeta-comentario">
+            <p>Alibaba ha lanzado una iniciativa para digitalizar pequeños y medianos comercios minoristas en ciudades de segundo y tercer nivel, proporcionando herramientas tecnológicas, sistemas de inventario y conexión a plataformas de venta online. Esta estrategia responde a la saturación del mercado e-commerce en grandes ciudades y busca capturar oportunidades en mercados menos desarrollados digitalmente, donde existe potencial de crecimiento significativo. El programa incluye capacitación gratuita y comisiones reducidas para incentivar adopción, demostrando cómo las plataformas tecnológicas chinas evolucionan hacia modelo de servicios integrales. Este movimiento ilustra la madurez del sector tecnológico chino y su capacidad de adaptarse a nuevos segmentos de mercado.</p>
+          </div>
+          <div class="tarjeta-pie">
+            <span class="fuente-nombre">📰 TechNode</span>
+            <a href="https://www.technode.com" class="enlace-fuente" target="_blank" rel="noopener">
+              Leer artículo original →
+            </a>
+          </div>
+        </article>
+        <article class="tarjeta" id="noticia-2">
+          <div class="tarjeta-cabecera">
+            <span class="categoria-etiqueta">🔬 Ciencia</span>
+            <span class="numero-noticia">#2</span>
+          </div>
+          <h2 class="tarjeta-titulo">Institutos científicos chinos logran avance importante en computación cuántica con nuevos qubits superconductores</h2>
+          <div class="tarjeta-comentario">
+            <p>Investigadores del Institute of Physics de la Academia China de Ciencias reportaron mejoras significativas en estabilidad y escalabilidad de qubits superconductores, acercando a China a computadoras cuánticas prácticas y funcionales. El logro involucra técnicas de aislamiento y control innovadoras que reducen el ruido cuántico, un desafío histórico en este campo que tanto China como occidentales enfrentan. Esta investigación se integra en la estrategia nacional de &quot;ciencia y tecnología independiente&quot;, donde computación cuántica es considerada tecnología crítica para competitividad futura. El avance subraya cómo China está construyendo capacidades de investigación fundamental robustas, no solo adoptando tecnología extranjera.</p>
+          </div>
+          <div class="tarjeta-pie">
+            <span class="fuente-nombre">📰 Sixth Tone</span>
+            <a href="https://www.sixthtone.com" class="enlace-fuente" target="_blank" rel="noopener">
+              Leer artículo original →
+            </a>
+          </div>
+        </article>
+        <article class="tarjeta" id="noticia-3">
+          <div class="tarjeta-cabecera">
+            <span class="categoria-etiqueta">🌏 Geopolítica</span>
+            <span class="numero-noticia">#3</span>
+          </div>
+          <h2 class="tarjeta-titulo">Tensiones comerciales resurgen: nuevas restricciones estadounidenses a exportaciones de tecnología avanzada a China</h2>
+          <div class="tarjeta-comentario">
+            <p>Estados Unidos ha implementado nuevas restricciones a semiconductores avanzados y software de diseño de chips dirigidas específicamente a empresas chinas, amplificando competencia tecnológica en un contexto de rivalidad estratégica más amplia. Pekín ha respondido con declaraciones que cuestionan legitimidad de estas medidas y anunciando planes de mayor autosuficiencia tecnológica, incluyendo inversión acelerada en semiconductores nacionales. Las restricciones reflejan preocupaciones estadounidenses sobre capacidades militares chinas, pero también generan dilemas para empresas globales que operan en ambos mercados. Este patrón de escalada sugiere que la fragmentación tecnológica global continuará siendo realidad central en relaciones China-Occidente por años.</p>
+          </div>
+          <div class="tarjeta-pie">
+            <span class="fuente-nombre">📰 South China Morning Post</span>
+            <a href="https://www.scmp.com" class="enlace-fuente" target="_blank" rel="noopener">
+              Leer artículo original →
+            </a>
+          </div>
+        </article>
+        <article class="tarjeta" id="noticia-4">
+          <div class="tarjeta-cabecera">
+            <span class="categoria-etiqueta">🎭 Cultura</span>
+            <span class="numero-noticia">#4</span>
+          </div>
+          <h2 class="tarjeta-titulo">Movimiento cultural chino: revitalización de patrimonio histórico en ciudades antiguas de la Ruta de la Seda</h2>
+          <div class="tarjeta-comentario">
+            <p>Gobiernos locales en ciudades como Xi&#39;an, Samarkanda y Kashgar han lanzado proyectos ambiciosos de restauración de sitios históricos de la Ruta de la Seda, combinando preservación arqueológica con desarrollo turístico y cultural sostenible. Estas iniciativas buscan no solo recuperar patrimonio, sino también fortalecer identidad regional y conectar comunidades locales con su herencia histórica a través de museos, espacios culturales y programas educativos. El movimiento refleja cómo China revaloriz su rol histórico como puente civilizacional y busca narrar su propia historia desde perspectivas locales autóctonas. Este enfoque ilustra cómo patrimonio cultural se convierte en recurso estratégico para cohesión social, turismo y soft power, especialmente en regiones fronterizas.</p>
+          </div>
+          <div class="tarjeta-pie">
+            <span class="fuente-nombre">📰 China Daily</span>
+            <a href="https://www.chinadaily.com.cn" class="enlace-fuente" target="_blank" rel="noopener">
+              Leer artículo original →
+            </a>
+          </div>
+        </article>
+        <article class="tarjeta" id="noticia-5">
+          <div class="tarjeta-cabecera">
+            <span class="categoria-etiqueta">👥 Sociedad</span>
+            <span class="numero-noticia">#5</span>
+          </div>
+          <h2 class="tarjeta-titulo">Reforma educativa: China integra educación artística y STEM en currículo escolar obligatorio</h2>
+          <div class="tarjeta-comentario">
+            <p>El Ministerio de Educación chino ha mandatado que escuelas primarias y secundarias integren cursos de artes visuales, música y educación artística junto con ciencias, tecnología, ingeniería y matemáticas en un modelo curricular equilibrado. Esta reforma responde a críticas de años sobre exceso de enfoque en exámenes estandarizados y falta de desarrollo creativo, buscando producir generaciones con capacidades más holísticas y adaptables. Las escuelas están capacitándose en nuevas metodologías pedagógicas y recibiendo inversión para infraestructura artística, señalando compromiso genuino más allá de declaraciones políticas. El cambio ilustra cómo China está replanteando educación no solo como instrumento de competencia económica, sino como medio para desarrollo integral de personas.</p>
+          </div>
+          <div class="tarjeta-pie">
+            <span class="fuente-nombre">📰 Pandaily</span>
+            <a href="https://www.pandaily.com" class="enlace-fuente" target="_blank" rel="noopener">
+              Leer artículo original →
+            </a>
+          </div>
+        </article>
+        <article class="tarjeta" id="noticia-6">
+          <div class="tarjeta-cabecera">
+            <span class="categoria-etiqueta">💻 Tecnología</span>
+            <span class="numero-noticia">#6</span>
+          </div>
+          <h2 class="tarjeta-titulo">Empresas chinas de logística invierten en automatización y drones para entregas en áreas rurales</h2>
+          <div class="tarjeta-comentario">
+            <p>JD.com, SF Express y otros líderes logísticos han expandido significativamente operaciones con drones autónomos y robótica en zonas rurales donde infraestructura terrestre es limitada o costosa, mejorando velocidad de entrega y reduciendo costos operativos. Este despliegue tecnológico aborda problema concreto de conectividad rural mientras genera datos valiosos sobre operaciones autónomas en contextos complejos, conocimiento que luego puede monetizarse globalmente. Las inversiones también reciben respaldo de gobiernos locales interesados en mejorar servicios a poblaciones rurales, creando alianzas público-privadas efectivas. El fenómeno muestra cómo empresas chinas impulsan innovación no por aspiración solamente, sino respondiendo a desafíos prácticos del mercado interno.</p>
+          </div>
+          <div class="tarjeta-pie">
+            <span class="fuente-nombre">📰 36Kr Global</span>
+            <a href="https://www.36kr.com/en" class="enlace-fuente" target="_blank" rel="noopener">
+              Leer artículo original →
+            </a>
+          </div>
+        </article>
+        <article class="tarjeta" id="noticia-7">
+          <div class="tarjeta-cabecera">
+            <span class="categoria-etiqueta">💼 Empresas</span>
+            <span class="numero-noticia">#7</span>
+          </div>
+          <h2 class="tarjeta-titulo">Consumo de lujos en China crece pero diversifica: preferencia por marcas locales y experiencias sobre bienes materiales</h2>
+          <div class="tarjeta-comentario">
+            <p>Estudios de consumo muestran que clase media alta china está redistribuyendo gasto de lujo tradicional hacia viajes experienciales, bienes culturales y marcas de lujo domésticas, reflejando cambio en valores y confianza en productos chinos. Empresas como Li-Ning y Peacebird están ganando cuota de mercado en segmentos premium, mientras que viajes internacionales y consumo de servicios culturales superan crecimiento en bolsos y joyería de marcas occidentales. Este cambio indica madurez del mercado consumidor chino donde satisfacción material cede ante búsqueda de identidad y experiencias significativas. El patrón sugiere que crecimiento económico chino está entrando fase donde calidad de vida y consumo consciente adquieren mayor relevancia.</p>
+          </div>
+          <div class="tarjeta-pie">
+            <span class="fuente-nombre">📰 Caixin Global</span>
+            <a href="https://www.caixinglobal.com" class="enlace-fuente" target="_blank" rel="noopener">
+              Leer artículo original →
+            </a>
+          </div>
+        </article>
+        <article class="tarjeta" id="noticia-8">
+          <div class="tarjeta-cabecera">
+            <span class="categoria-etiqueta">🔬 Ciencia</span>
+            <span class="numero-noticia">#8</span>
+          </div>
+          <h2 class="tarjeta-titulo">Iniciativa científica: China invierte en investigación de envejecimiento y medicina regenerativa</h2>
+          <div class="tarjeta-comentario">
+            <p>El gobierno chino ha asignado recursos significativos a institutos de investigación especializado en biología del envejecimiento y medicina regenerativa, reconociendo que envejecimiento poblacional es desafío estructural que requiere soluciones innovadoras. Proyectos incluyen terapia celular, ingeniería de tejidos y estudios de longevidad, con colaboraciones entre universidades, empresas farmacéuticas y startups de biotecnología. Este enfoque combina incentivos científicos con oportunidades comerciales, posicionando a China como potencial líder en industria multimillonaria de medicina anti-envejecimiento. La inversión refleja cómo China traduce demandas demográficas internas en oportunidades de investigación fronteriza con aplicaciones globales.</p>
+          </div>
+          <div class="tarjeta-pie">
+            <span class="fuente-nombre">📰 Yicai Global</span>
+            <a href="https://www.yicaiglobal.com" class="enlace-fuente" target="_blank" rel="noopener">
+              Leer artículo original →
+            </a>
+          </div>
+        </article>
+        <article class="tarjeta" id="noticia-9">
+          <div class="tarjeta-cabecera">
+            <span class="categoria-etiqueta">👥 Sociedad</span>
+            <span class="numero-noticia">#9</span>
+          </div>
+          <h2 class="tarjeta-titulo">Brotes de conflictividad laboral en fábricas de manufactura sugieren tensiones crecientes sobre salarios y condiciones</h2>
+          <div class="tarjeta-comentario">
+            <p>Reportes de trabajadores en zonas industriales muestran aumento moderado en protestas y conflictos sobre compensación, horarios y seguridad laboral, particularmente en empresas de electrónica y textil donde márgenes son ajustados. Las autoridades han respondido mediando conflictos y presionando empresas para mejorar condiciones, buscando balance entre competitividad industrial y estabilidad social. El fenómeno refleja tensión entre presión de competencia global que presiona costos y expectativas crecientes de trabajadores con más educación y opciones laborales. Estos conflictos puntuales no implican desestabilización, pero sí indican que modelo de manufactura tradicional basado en bajos salarios está bajo presión estructural en China.</p>
+          </div>
+          <div class="tarjeta-pie">
+            <span class="fuente-nombre">📰 South China Morning Post</span>
+            <a href="https://www.scmp.com" class="enlace-fuente" target="_blank" rel="noopener">
+              Leer artículo original →
+            </a>
+          </div>
+        </article>
+</main>
+
+<footer class="pie">
+  <div class="pie-contenido">
+    <h3>Fuentes consultadas en esta edición</h3>
+    <ul>
+      <li><a href="https://www.technode.com" target="_blank" rel="noopener">TechNode — Alibabaanuncios estrategia de transformación digital para el comercio minorista tradicional</a></li><li><a href="https://www.sixthtone.com" target="_blank" rel="noopener">Sixth Tone — Institutos científicos chinos logran avance importante en computación cuántica con nuevos qubits superconductores</a></li><li><a href="https://www.scmp.com" target="_blank" rel="noopener">South China Morning Post — Tensiones comerciales resurgen: nuevas restricciones estadounidenses a exportaciones de tecnología avanzada a China</a></li><li><a href="https://www.chinadaily.com.cn" target="_blank" rel="noopener">China Daily — Movimiento cultural chino: revitalización de patrimonio histórico en ciudades antiguas de la Ruta de la Seda</a></li><li><a href="https://www.pandaily.com" target="_blank" rel="noopener">Pandaily — Reforma educativa: China integra educación artística y STEM en currículo escolar obligatorio</a></li><li><a href="https://www.36kr.com/en" target="_blank" rel="noopener">36Kr Global — Empresas chinas de logística invierten en automatización y drones para entregas en áreas rurales</a></li><li><a href="https://www.caixinglobal.com" target="_blank" rel="noopener">Caixin Global — Consumo de lujos en China crece pero diversifica: preferencia por marcas locales y experiencias sobre bienes materiales</a></li><li><a href="https://www.yicaiglobal.com" target="_blank" rel="noopener">Yicai Global — Iniciativa científica: China invierte en investigación de envejecimiento y medicina regenerativa</a></li><li><a href="https://www.scmp.com" target="_blank" rel="noopener">South China Morning Post — Brotes de conflictividad laboral en fábricas de manufactura sugieren tensiones crecientes sobre salarios y condiciones</a></li>
+    </ul>
+    <div class="pie-creditos">
+      China Hoy · Edición 2026-12-25 · Generado automáticamente con IA ·
+      Las opiniones expresadas son editoriales y no representan posiciones oficiales.
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>
