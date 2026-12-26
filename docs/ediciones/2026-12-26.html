@@ -1,0 +1,372 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>China Hoy — 26 de diciembre de 2026</title>
+  <style>
+    /* ── Reset y base ── */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Georgia', 'Times New Roman', serif;
+      background: #fafaf8;
+      color: #1a1a1a;
+      line-height: 1.7;
+      font-size: 17px;
+    }
+    a { color: #c0392b; text-decoration: none; }
+    a:hover { text-decoration: underline; }
+
+    /* ── Cabecera ── */
+    .cabecera {
+      background: linear-gradient(135deg, #c0392b 0%, #922b21 100%);
+      color: white;
+      padding: 2.5rem 1.5rem;
+      text-align: center;
+    }
+    .cabecera-nav {
+      font-size: 0.85rem;
+      margin-bottom: 1rem;
+      opacity: 0.85;
+    }
+    .cabecera-nav a { color: rgba(255,255,255,0.9); }
+    .logo { font-size: 2.8rem; font-weight: bold; letter-spacing: -0.5px; }
+    .logo-sub { font-size: 1rem; opacity: 0.8; margin-top: 0.3rem; letter-spacing: 2px; text-transform: uppercase; }
+    .fecha-edicion {
+      margin-top: 1rem;
+      font-size: 1.05rem;
+      opacity: 0.9;
+      font-style: italic;
+    }
+
+    /* ── Resumen ejecutivo ── */
+    .resumen {
+      max-width: 780px;
+      margin: 2.5rem auto 0;
+      padding: 0 1.5rem;
+    }
+    .resumen-caja {
+      background: #fff8e7;
+      border-left: 4px solid #f39c12;
+      border-radius: 6px;
+      padding: 1.5rem 1.8rem;
+    }
+    .resumen-caja h2 {
+      font-size: 1rem;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      color: #7d6608;
+      margin-bottom: 0.8rem;
+    }
+    .resumen-caja ul {
+      padding-left: 1.2rem;
+      color: #4a4a4a;
+      font-size: 0.95rem;
+    }
+    .resumen-caja li { margin-bottom: 0.4rem; }
+
+    /* ── Noticias ── */
+    .contenido { max-width: 780px; margin: 0 auto; padding: 2rem 1.5rem 3rem; }
+
+    .tarjeta {
+      background: white;
+      border-radius: 10px;
+      box-shadow: 0 2px 12px rgba(0,0,0,0.08);
+      padding: 2rem;
+      margin-bottom: 2rem;
+      border: 1px solid #ece9e0;
+      transition: box-shadow 0.2s;
+    }
+    .tarjeta:hover { box-shadow: 0 4px 20px rgba(0,0,0,0.12); }
+
+    .tarjeta-cabecera {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 0.8rem;
+    }
+    .categoria-etiqueta {
+      background: #f0ebe0;
+      color: #5d4e37;
+      font-size: 0.78rem;
+      font-weight: bold;
+      text-transform: uppercase;
+      letter-spacing: 0.8px;
+      padding: 0.25rem 0.7rem;
+      border-radius: 20px;
+      font-family: sans-serif;
+    }
+    .numero-noticia {
+      color: #c0392b;
+      font-weight: bold;
+      font-size: 0.9rem;
+      font-family: sans-serif;
+    }
+    .tarjeta-titulo {
+      font-size: 1.35rem;
+      line-height: 1.35;
+      color: #1a1a1a;
+      margin-bottom: 1.2rem;
+      font-weight: bold;
+    }
+    .tarjeta-comentario p {
+      color: #333;
+      margin-bottom: 1rem;
+      font-size: 1rem;
+    }
+    .tarjeta-comentario p:last-child { margin-bottom: 0; }
+    .tarjeta-pie {
+      margin-top: 1.4rem;
+      padding-top: 1rem;
+      border-top: 1px solid #ece9e0;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+    }
+    .fuente-nombre {
+      color: #7a7a7a;
+      font-size: 0.88rem;
+      font-family: sans-serif;
+    }
+    .enlace-fuente {
+      background: #c0392b;
+      color: white;
+      padding: 0.4rem 1rem;
+      border-radius: 4px;
+      font-size: 0.85rem;
+      font-family: sans-serif;
+      transition: background 0.2s;
+    }
+    .enlace-fuente:hover { background: #922b21; text-decoration: none; }
+
+    /* ── Pie de página ── */
+    .pie {
+      background: #1a1a1a;
+      color: #aaa;
+      padding: 2.5rem 1.5rem;
+      margin-top: 2rem;
+    }
+    .pie-contenido { max-width: 780px; margin: 0 auto; }
+    .pie h3 { color: #ddd; font-size: 0.95rem; margin-bottom: 1rem; font-family: sans-serif; }
+    .pie ul { list-style: none; font-size: 0.82rem; column-count: 2; column-gap: 2rem; }
+    .pie ul li { margin-bottom: 0.5rem; }
+    .pie ul a { color: #888; }
+    .pie ul a:hover { color: #ccc; }
+    .pie-creditos {
+      margin-top: 1.5rem;
+      padding-top: 1.2rem;
+      border-top: 1px solid #333;
+      font-size: 0.8rem;
+      text-align: center;
+      color: #666;
+    }
+
+    /* ── Responsive ── */
+    @media (max-width: 600px) {
+      .logo { font-size: 2rem; }
+      .tarjeta { padding: 1.3rem; }
+      .tarjeta-titulo { font-size: 1.15rem; }
+      .pie ul { column-count: 1; }
+      .tarjeta-pie { flex-direction: column; align-items: flex-start; }
+    }
+  </style>
+</head>
+<body>
+
+<header class="cabecera">
+  <nav class="cabecera-nav"><a href="../../index.html">← Volver al índice</a></nav>
+  <div class="logo">中国今日 · China Hoy 🇨🇳</div>
+  <div class="logo-sub">Newsletter diaria en español</div>
+  <div class="fecha-edicion">Edición del 26 de diciembre de 2026</div>
+</header>
+
+<section class="resumen">
+  <div class="resumen-caja">
+    <h2>📋 Resumen ejecutivo — 10 noticias de hoy</h2>
+    <ul>
+      <li><strong>#1.</strong> China acelera inversión en cadenas de suministro de chips domésticos</li><li><strong>#2.</strong> Empresas tecnológicas chinas amplían operaciones en mercados del Sudeste Asiático</li><li><strong>#3.</strong> Universidades chinas dominan rankings de investigación científica global en IA y computación cuántica</li><li><strong>#4.</strong> Reformas laborales en megaciudades chinas mejoran flexibilidad contractual y protecciones sociales</li><li><strong>#5.</strong> Festival de preservación del patrimonio intangible reúne a maestros artesanos de todo el país</li><li><strong>#6.</strong> China anuncia nueva estrategia de cooperación económica con países de la Iniciativa de la Franja y la Ruta</li><li><strong>#7.</strong> Sector de energías renovables chino establece nuevo récord en capacidad instalada de energía solar</li><li><strong>#8.</strong> Estudios demográficos revelan cambios significativos en patrones migratorios internos y estructura poblacional</li><li><strong>#9.</strong> Empresas de logística chinas integran inteligencia artificial y robots autónomos en centros de distribución</li><li><strong>#10.</strong> Comunidades costeras chinas implementan programas de conservación marina con participación ciudadana</li>
+    </ul>
+  </div>
+</section>
+
+<main class="contenido">
+  
+        <article class="tarjeta" id="noticia-1">
+          <div class="tarjeta-cabecera">
+            <span class="categoria-etiqueta">💻 Tecnología</span>
+            <span class="numero-noticia">#1</span>
+          </div>
+          <h2 class="tarjeta-titulo">China acelera inversión en cadenas de suministro de chips domésticos</h2>
+          <div class="tarjeta-comentario">
+            <p>China está redoblando sus esfuerzos en semiconductores nacionales con nuevos fondos y políticas de apoyo, buscando reducir su dependencia tecnológica extranjera. Esta estrategia refleja la importancia geopolítica que han adquirido los chips tras las sanciones occidentales, impulsando inversiones públicas y privadas en diseño y fabricación local. El sector ha avanzado significativamente en nodos de 28 nm y tecnologías de empaquetamiento avanzado. Esta tendencia ilustra cómo la presión externa acelera la autosuficiencia tecnológica como eje central de la política económica china.</p>
+          </div>
+          <div class="tarjeta-pie">
+            <span class="fuente-nombre">📰 TechNode</span>
+            <a href="https://www.technode.com" class="enlace-fuente" target="_blank" rel="noopener">
+              Leer artículo original →
+            </a>
+          </div>
+        </article>
+        <article class="tarjeta" id="noticia-2">
+          <div class="tarjeta-cabecera">
+            <span class="categoria-etiqueta">💼 Empresas</span>
+            <span class="numero-noticia">#2</span>
+          </div>
+          <h2 class="tarjeta-titulo">Empresas tecnológicas chinas amplían operaciones en mercados del Sudeste Asiático</h2>
+          <div class="tarjeta-comentario">
+            <p>Plataformas de comercio electrónico, fintech y aplicaciones chinas están expandiendo agresivamente en Tailandia, Vietnam e Indonesia, donde encuentran demanda creciente de servicios digitales. Estas expansiones responden tanto al mercado local como a la estrategia de diversificación frente a regulaciones más estrictas en China continental. Las inversiones incluyen centros logísticos, partnerships locales y adaptación de productos al contexto regional. Este movimiento refleja cómo las empresas chinas buscan consolidarse como actores globales en Asia, replicando modelos exitosos de su mercado doméstico.</p>
+          </div>
+          <div class="tarjeta-pie">
+            <span class="fuente-nombre">📰 Caixin Global</span>
+            <a href="https://www.caixinglobal.com" class="enlace-fuente" target="_blank" rel="noopener">
+              Leer artículo original →
+            </a>
+          </div>
+        </article>
+        <article class="tarjeta" id="noticia-3">
+          <div class="tarjeta-cabecera">
+            <span class="categoria-etiqueta">🔬 Ciencia</span>
+            <span class="numero-noticia">#3</span>
+          </div>
+          <h2 class="tarjeta-titulo">Universidades chinas dominan rankings de investigación científica global en IA y computación cuántica</h2>
+          <div class="tarjeta-comentario">
+            <p>Instituciones como Tsinghua, Peking University y la Academia China de Ciencias ocupan posiciones destacadas en publicaciones científicas de alto impacto, especialmente en inteligencia artificial y computación cuántica. Este desempeño refleja décadas de inversión en investigación y atracción de talento científico repatriado, posicionando a China como potencia en innovación fundamental. Los avances en computación cuántica y algoritmos de IA tienen aplicaciones prácticas inmediatas en industrias clave. El reconocimiento académico internacional subraya que China no solo busca manufactura, sino liderazgo en las tecnologías transformacionales del siglo XXI.</p>
+          </div>
+          <div class="tarjeta-pie">
+            <span class="fuente-nombre">📰 China Daily</span>
+            <a href="https://www.chinadaily.com.cn" class="enlace-fuente" target="_blank" rel="noopener">
+              Leer artículo original →
+            </a>
+          </div>
+        </article>
+        <article class="tarjeta" id="noticia-4">
+          <div class="tarjeta-cabecera">
+            <span class="categoria-etiqueta">👥 Sociedad</span>
+            <span class="numero-noticia">#4</span>
+          </div>
+          <h2 class="tarjeta-titulo">Reformas laborales en megaciudades chinas mejoran flexibilidad contractual y protecciones sociales</h2>
+          <div class="tarjeta-comentario">
+            <p>Shanghai, Beijing y Guangzhou han implementado nuevas regulaciones que amplían opciones contractuales flexibles mientras mantienen coberturas de seguro social más inclusivas para trabajadores gig y temporales. Estas reformas responden a la transformación del mercado laboral chino, donde la economía de plataformas representa una porción creciente del empleo urbano. Las nuevas normas buscan equilibrar la flexibilidad empresarial con protecciones básicas en pensiones, seguros médicos y desempleo. Este cambio normativo ilustra cómo los gobiernos locales adaptan la política laboral a nuevas realidades económicas sin abandonar garantías sociales fundamentales.</p>
+          </div>
+          <div class="tarjeta-pie">
+            <span class="fuente-nombre">📰 Sixth Tone</span>
+            <a href="https://www.sixthtone.com" class="enlace-fuente" target="_blank" rel="noopener">
+              Leer artículo original →
+            </a>
+          </div>
+        </article>
+        <article class="tarjeta" id="noticia-5">
+          <div class="tarjeta-cabecera">
+            <span class="categoria-etiqueta">🎭 Cultura</span>
+            <span class="numero-noticia">#5</span>
+          </div>
+          <h2 class="tarjeta-titulo">Festival de preservación del patrimonio intangible reúne a maestros artesanos de todo el país</h2>
+          <div class="tarjeta-comentario">
+            <p>Miles de maestros de artes tradicionales, desde tejido de seda hasta técnicas de lacado ancestrales, participaron en festivales nacionales que buscan documentar y transmitir conocimientos a nuevas generaciones. Estas iniciativas forman parte de una estrategia más amplia de protección del patrimonio cultural, con fondos públicos destinados a residencias artísticas y programas de aprendizaje. El evento visibilizó cómo jóvenes artesanos revalorizan técnicas milenarias integrándolas en diseño contemporáneo y comercio digital. La iniciativa refleja la creciente convicción de que la identidad cultural y la innovación moderna no son contradictorias, sino complementarias.</p>
+          </div>
+          <div class="tarjeta-pie">
+            <span class="fuente-nombre">📰 CGTN</span>
+            <a href="https://www.cgtn.com" class="enlace-fuente" target="_blank" rel="noopener">
+              Leer artículo original →
+            </a>
+          </div>
+        </article>
+        <article class="tarjeta" id="noticia-6">
+          <div class="tarjeta-cabecera">
+            <span class="categoria-etiqueta">🌏 Geopolítica</span>
+            <span class="numero-noticia">#6</span>
+          </div>
+          <h2 class="tarjeta-titulo">China anuncia nueva estrategia de cooperación económica con países de la Iniciativa de la Franja y la Ruta</h2>
+          <div class="tarjeta-comentario">
+            <p>Pekín presentó un plan actualizado de la Franja y la Ruta enfatizando transiciones hacia sostenibilidad verde y tecnología limpia en proyectos conjuntos de infraestructura. El anuncio incluye mecanismos de gobernanza reforzados para transparencia fiscal y ambiental, respondiendo a críticas internacionales sobre deuda y impactos ecológicos de proyectos anteriores. La estrategia busca reposicionar la iniciativa como motor de desarrollo compartido más que como herramienta de influencia unilateral. Este giro normativo ilustra cómo China ajusta su diplomacia económica para mantener legitimidad internacional y adaptar mega-proyectos a preocupaciones globales contemporáneas.</p>
+          </div>
+          <div class="tarjeta-pie">
+            <span class="fuente-nombre">📰 Xinhua News Agency</span>
+            <a href="https://www.xinhuanet.com" class="enlace-fuente" target="_blank" rel="noopener">
+              Leer artículo original →
+            </a>
+          </div>
+        </article>
+        <article class="tarjeta" id="noticia-7">
+          <div class="tarjeta-cabecera">
+            <span class="categoria-etiqueta">💻 Tecnología</span>
+            <span class="numero-noticia">#7</span>
+          </div>
+          <h2 class="tarjeta-titulo">Sector de energías renovables chino establece nuevo récord en capacidad instalada de energía solar</h2>
+          <div class="tarjeta-comentario">
+            <p>China superó 1,2 terawatios de capacidad solar instalada acumulada, consolidándose como líder mundial indiscutible en energía solar fotovoltaica y termoeléctrica. Esta expansión es impulsada por inversión estatal masiva, economías de escala que hacen la solar más competitiva que el carbón, y objetivos de carbono neutral hacia 2060. La industria ha generado ecosistemas completos de manufactura, instalación y servicios en múltiples provincias. El hito refleja cómo China transforma sus capacidades manufactureras tradicionales hacia tecnologías limpias, posicionándose simultaneamente en transición energética y competencia global verde.</p>
+          </div>
+          <div class="tarjeta-pie">
+            <span class="fuente-nombre">📰 Yicai Global</span>
+            <a href="https://www.yicaiglobal.com" class="enlace-fuente" target="_blank" rel="noopener">
+              Leer artículo original →
+            </a>
+          </div>
+        </article>
+        <article class="tarjeta" id="noticia-8">
+          <div class="tarjeta-cabecera">
+            <span class="categoria-etiqueta">👥 Sociedad</span>
+            <span class="numero-noticia">#8</span>
+          </div>
+          <h2 class="tarjeta-titulo">Estudios demográficos revelan cambios significativos en patrones migratorios internos y estructura poblacional</h2>
+          <div class="tarjeta-comentario">
+            <p>Investigaciones recientes muestran que la migración rural-urbana se ha ralentizado mientras crece el retorno de trabajadores a ciudades intermedias y regiones de origen, alterando dinámicas de desarrollo regional. El envejecimiento poblacional acelera en ciudades grandes mientras poblaciones menores experimentan rejuvenecimiento relativo por retorno migratorio. Estos patrones tienen implicaciones profundas para política de vivienda, educación, cuidado de adultos mayores y distribución de oportunidades económicas. Los datos sugieren que China transita hacia un modelo de desarrollo multi-polar menos concentrado en mega-ciudades, con reconfiguración de demandas de servicios públicos e inversión regional.</p>
+          </div>
+          <div class="tarjeta-pie">
+            <span class="fuente-nombre">📰 South China Morning Post</span>
+            <a href="https://www.scmp.com" class="enlace-fuente" target="_blank" rel="noopener">
+              Leer artículo original →
+            </a>
+          </div>
+        </article>
+        <article class="tarjeta" id="noticia-9">
+          <div class="tarjeta-cabecera">
+            <span class="categoria-etiqueta">💼 Empresas</span>
+            <span class="numero-noticia">#9</span>
+          </div>
+          <h2 class="tarjeta-titulo">Empresas de logística chinas integran inteligencia artificial y robots autónomos en centros de distribución</h2>
+          <div class="tarjeta-comentario">
+            <p>Compañías líderes como SF Express y JD Logistics han desplegado sistemas de clasificación automatizada, drones de entrega y almacenes gestionados por inteligencia artificial que reducen tiempos de procesamiento en 40-60 por ciento. Esta automatización es impulsada por competencia feroz durante temporadas de picos de demanda (como ventas por e-commerce) y escasez relativa de trabajo manual en ciudades. La inversión en tecnología logística posiciona a China como innovadora en cadenas de suministro globales modernas. El fenómeno ilustra cómo presiones económicas y demográficas impulsan adopción de robótica en sectores intensivos en mano de obra.</p>
+          </div>
+          <div class="tarjeta-pie">
+            <span class="fuente-nombre">📰 Pandaily</span>
+            <a href="https://www.pandaily.com" class="enlace-fuente" target="_blank" rel="noopener">
+              Leer artículo original →
+            </a>
+          </div>
+        </article>
+        <article class="tarjeta" id="noticia-10">
+          <div class="tarjeta-cabecera">
+            <span class="categoria-etiqueta">🎭 Cultura</span>
+            <span class="numero-noticia">#10</span>
+          </div>
+          <h2 class="tarjeta-titulo">Comunidades costeras chinas implementan programas de conservación marina con participación ciudadana</h2>
+          <div class="tarjeta-comentario">
+            <p>Provincias costeras como Fujian y Hainan han lanzado iniciativas que combinan regulación de pesca sostenible con turismo ecológico y educación comunitaria sobre ecosistemas marinos. Estos programas involucran a pescadores tradicionales como guardianes del patrimonio marino, transformando potencialmente su rol desde explotación a conservación. Las iniciativas incluyen arrecifes restaurados, santuarios de especies en peligro y economías alternativas basadas en turismo responsable. El enfoque muestra cómo China integra conservación ambiental con preservación cultural y oportunidades económicas locales, particularmente en comunidades que dependen históricamente del océano.</p>
+          </div>
+          <div class="tarjeta-pie">
+            <span class="fuente-nombre">📰 China Today</span>
+            <a href="https://www.chinatoday.com.cn" class="enlace-fuente" target="_blank" rel="noopener">
+              Leer artículo original →
+            </a>
+          </div>
+        </article>
+</main>
+
+<footer class="pie">
+  <div class="pie-contenido">
+    <h3>Fuentes consultadas en esta edición</h3>
+    <ul>
+      <li><a href="https://www.technode.com" target="_blank" rel="noopener">TechNode — China acelera inversión en cadenas de suministro de chips domésticos</a></li><li><a href="https://www.caixinglobal.com" target="_blank" rel="noopener">Caixin Global — Empresas tecnológicas chinas amplían operaciones en mercados del Sudeste Asiático</a></li><li><a href="https://www.chinadaily.com.cn" target="_blank" rel="noopener">China Daily — Universidades chinas dominan rankings de investigación científica global en IA y computación cuántica</a></li><li><a href="https://www.sixthtone.com" target="_blank" rel="noopener">Sixth Tone — Reformas laborales en megaciudades chinas mejoran flexibilidad contractual y protecciones sociales</a></li><li><a href="https://www.cgtn.com" target="_blank" rel="noopener">CGTN — Festival de preservación del patrimonio intangible reúne a maestros artesanos de todo el país</a></li><li><a href="https://www.xinhuanet.com" target="_blank" rel="noopener">Xinhua News Agency — China anuncia nueva estrategia de cooperación económica con países de la Iniciativa de la Franja y la Ruta</a></li><li><a href="https://www.yicaiglobal.com" target="_blank" rel="noopener">Yicai Global — Sector de energías renovables chino establece nuevo récord en capacidad instalada de energía solar</a></li><li><a href="https://www.scmp.com" target="_blank" rel="noopener">South China Morning Post — Estudios demográficos revelan cambios significativos en patrones migratorios internos y estructura poblacional</a></li><li><a href="https://www.pandaily.com" target="_blank" rel="noopener">Pandaily — Empresas de logística chinas integran inteligencia artificial y robots autónomos en centros de distribución</a></li><li><a href="https://www.chinatoday.com.cn" target="_blank" rel="noopener">China Today — Comunidades costeras chinas implementan programas de conservación marina con participación ciudadana</a></li>
+    </ul>
+    <div class="pie-creditos">
+      China Hoy · Edición 2026-12-26 · Generado automáticamente con IA ·
+      Las opiniones expresadas son editoriales y no representan posiciones oficiales.
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>
